@@ -2,8 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Read Hangul · Handam BBQ Study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Read Hangul — Learn to read Korean, free</title>
+<meta name="description" content="A free, tap-and-listen course that takes you from zero to reading Korean. 10 short stages, audio for every letter, quizzes that lock it in.">
+<meta property="og:title" content="Read Hangul — Learn to read Korean, free">
+<meta property="og:description" content="24 letters. 10 short stages. Tap any letter to hear it. Read your first Korean word in 60 seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangul-hazel.vercel.app/">
+<meta property="og:image" content="https://hangul-hazel.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Read Hangul — learn to read Korean in minutes. Perfect for beginners.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Read Hangul — Learn to read Korean, free">
+<meta name="twitter:description" content="24 letters. 10 short stages. Tap any letter to hear it.">
+<meta name="twitter:image" content="https://hangul-hazel.vercel.app/og-image.jpg"><meta name="theme-color" content="#F6F4EF">
 <style>
   :root {
     color-scheme: light !important;
@@ -32,6 +45,7 @@
     min-height: 100vh;
     padding-bottom: 90px;
   }
+  button { font-family: inherit; }
 
   /* ---------- Header ---------- */
   header {
@@ -42,13 +56,10 @@
     padding: 12px 16px 10px;
   }
   .head-row { display:flex; align-items:center; justify-content:space-between; max-width:640px; margin:0 auto; }
-  .brand { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  .brand { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; cursor: pointer; background:none; border:none; }
   .brand b { color: var(--ember); }
   .stage-label { font-size: 13px; font-weight: 700; color: var(--primary); }
-  .prog-track {
-    max-width: 640px; margin: 8px auto 0; height: 6px;
-    background: var(--line); border-radius: 3px; overflow: hidden;
-  }
+  .prog-track { max-width: 640px; margin: 8px auto 0; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
   .prog-fill { height:100%; background: linear-gradient(90deg, var(--primary), var(--ember)); width:0%; transition: width .4s ease; border-radius:3px; }
 
   main { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
@@ -61,7 +72,7 @@
   }
   .eyebrow {
     display:inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--card); background: var(--primary);
+    text-transform: uppercase; color: #fff; background: var(--primary);
     padding: 3px 10px; border-radius: 20px; margin-bottom: 12px;
   }
   .eyebrow.ember { background: var(--ember); }
@@ -72,184 +83,204 @@
   .card p { margin-bottom: 10px; font-size: 15.5px; }
   .card p:last-child { margin-bottom: 0; }
   .hl { background: var(--gold-soft); padding: 1px 5px; border-radius: 5px; font-weight: 600; }
-  .kr { font-weight: 700; }
+  .kr { font-weight: 700; cursor: pointer; }
 
-  /* ---------- Big hero glyph ---------- */
   .hero-glyph {
     text-align:center; font-size: clamp(88px, 26vw, 140px); font-weight: 800;
-    line-height: 1.1; color: var(--primary); margin: 8px 0 2px;
-    user-select: none;
+    line-height: 1.1; color: var(--primary); margin: 8px 0 2px; user-select: none; cursor: pointer;
   }
   .hero-sub { text-align:center; color: var(--ink-soft); font-size: 14px; margin-bottom: 8px; }
 
+  /* ---------- Landing ---------- */
+  .land-hero { text-align: center; padding: 28px 18px 24px; }
+  .land-hero h1 { font-size: clamp(30px, 8vw, 40px); margin: 6px 0 10px; }
+  .land-hero h1 em { font-style: normal; color: var(--ember); }
+  .morph {
+    margin: 18px auto 6px; height: 150px; display:flex; align-items:center; justify-content:center;
+    background: var(--gold-soft); border: 2px dashed var(--gold); border-radius: 20px; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .morph-jamo, .morph-word {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-weight: 800; transition: opacity .5s ease, transform .5s ease;
+  }
+  .morph-jamo { font-size: 44px; gap: 6px; color: var(--ink-soft); }
+  .morph-jamo span.plus { font-size: 24px; color: var(--gold); }
+  .morph-word { font-size: 88px; color: var(--primary); opacity: 0; transform: scale(.85); }
+  .morph.joined .morph-jamo { opacity: 0; transform: scale(1.1); }
+  .morph.joined .morph-word { opacity: 1; transform: scale(1); }
+  .morph-cap { font-size: 14px; color: var(--ink-soft); min-height: 22px; }
+  .morph-cap b { color: var(--ember); }
+
+  .try-key { display:flex; justify-content:center; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .key {
+    background: var(--primary-soft); border-radius: 12px; padding: 8px 12px; text-align:center; cursor:pointer; border:none;
+    min-width: 64px;
+  }
+  .key .g { font-size: 30px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .key .r { font-size: 13px; font-weight: 700; color: var(--ember); }
+  .key.build { min-width: 120px; padding: 10px 14px; }
+  .key .parts { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+  .key.build .g { font-size: 44px; }
+  .try-hint { text-align:center; font-size: 14.5px; color: var(--ember); margin-top: 12px; }
+  .try-hint:empty { display:none; }
+  .try-word { text-align:center; font-size: 72px; font-weight: 800; letter-spacing: 0.04em; margin: 6px 0 0; line-height: 1.15; }
+  .try-mean { text-align:center; font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+  .mean { display:block; font-size: 12px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0; line-height: 1.3; }
+  .flow .w { display:inline-flex; flex-direction:column; align-items:center; }
+  .q-mean { font-size: 14px; color: var(--ink-soft); margin-top: -2px; }
+  .try-reveal { display:none; text-align:center; background: var(--green-soft); color: var(--green); border-radius: 12px; padding: 14px; margin-top: 12px; font-weight: 700; }
+  .try-reveal.show { display:block; }
+
+  .how-list { display:flex; flex-direction:column; gap: 12px; margin-top: 12px; }
+  .how-item { display:flex; gap: 14px; align-items: flex-start; }
+  .how-ico { width: 44px; height: 44px; flex-shrink:0; border-radius: 12px; display:flex; align-items:center; justify-content:center; font-size: 22px; background: var(--primary-soft); }
+  .how-item .t { font-weight: 700; font-size: 15.5px; }
+  .how-item .d { font-size: 14px; color: var(--ink-soft); }
+
+  .text-link { display:block; margin: 14px auto 0; background:none; border:none; color: var(--ink-soft); font-size: 14px; text-decoration: underline; cursor:pointer; }
+  .welcome-back { background: var(--primary-soft); border: 1.5px solid var(--primary); }
+
   /* ---------- Letter tiles ---------- */
   .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 14px; }
-  .tile-grid.wide { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .tile {
     background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
     padding: 14px 8px 12px; text-align: center; cursor: pointer;
-    transition: transform .08s ease, border-color .15s ease, background .15s ease;
-    position: relative;
+    transition: transform .08s ease, border-color .15s ease, background .15s ease; position: relative;
   }
   .tile:active { transform: scale(0.95); }
   .tile.played { border-color: var(--primary); background: var(--primary-soft); }
   .tile .glyph { font-size: 44px; font-weight: 800; color: var(--ink); line-height: 1.15; }
   .tile .rom { font-size: 14px; font-weight: 700; color: var(--ember); margin-top: 2px; }
   .tile .hint { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; line-height: 1.3; }
-  .tile .spk { position: absolute; top: 7px; right: 9px; font-size: 11px; opacity: 0.45; }
-
-  .tap-note {
-    display:flex; align-items:center; gap:8px; font-size: 13px; color: var(--ink-soft);
-    background: var(--primary-soft); border-radius: 10px; padding: 9px 12px; margin-top: 14px;
-  }
+  .tile .says .how { display:block; font-size: 11px; color: var(--ink-soft); }
+  .tile .says { font-size: 11.5px; color: var(--primary); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+  .tap-note { display:flex; align-items:center; gap:8px; font-size: 13px; color: var(--ink-soft); background: var(--primary-soft); border-radius: 10px; padding: 9px 12px; margin-top: 14px; }
 
   /* ---------- Syllable builder ---------- */
   .builder { text-align:center; }
   .builder-result {
-    font-size: 110px; font-weight: 800; color: var(--ink); line-height: 1.15;
-    min-height: 130px; display:flex; align-items:center; justify-content:center;
-    background: var(--gold-soft); border-radius: 18px; margin: 14px 0; cursor: pointer;
-    border: 2px dashed var(--gold);
+    font-size: 110px; font-weight: 800; color: var(--ink); line-height: 1.15; min-height: 130px;
+    display:flex; align-items:center; justify-content:center; background: var(--gold-soft);
+    border-radius: 18px; margin: 14px 0; cursor: pointer; border: 2px dashed var(--gold);
   }
   .builder-rom { font-size: 17px; font-weight: 700; color: var(--ember); min-height: 24px; margin-bottom: 12px; }
   .builder-row-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); text-align:left; margin: 12px 0 6px; }
   .chip-row { display:flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    border: 1.5px solid var(--line); background: var(--card); border-radius: 12px;
-    font-size: 26px; font-weight: 800; padding: 6px 13px; cursor: pointer;
-    font-family: inherit; color: var(--ink);
-  }
+  .chip { border: 1.5px solid var(--line); background: var(--card); border-radius: 12px; font-size: 26px; font-weight: 800; padding: 6px 13px; cursor: pointer; color: var(--ink); }
   .chip.sel { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .chip.sm { font-size: 20px; padding: 6px 11px; }
 
   /* ---------- Word cards ---------- */
-  .word-card {
-    display:flex; align-items:center; justify-content: space-between; gap: 12px;
-    border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 10px;
-    cursor: pointer; background: var(--card);
-  }
+  .word-card { display:flex; align-items:center; justify-content: space-between; gap: 12px; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 10px; cursor: pointer; background: var(--card); }
   .word-card:active { transform: scale(0.98); }
   .word-kr { font-size: 32px; font-weight: 800; }
   .word-meta { text-align: right; }
   .word-rom { font-size: 15px; font-weight: 700; color: var(--ember); }
   .word-en { font-size: 13px; color: var(--ink-soft); }
-  .word-sound { font-size: 12.5px; color: var(--primary); font-weight: 600; }
 
   /* ---------- Sound-change demo ---------- */
-  .flow {
-    display:flex; align-items:center; justify-content:center; gap: 10px;
-    font-size: 30px; font-weight: 800; margin: 12px 0; flex-wrap: wrap;
-  }
-  .flow .arr { color: var(--gold); font-size: 24px; }
+  .flow { display:flex; align-items:center; justify-content:center; gap: 10px; font-size: 30px; font-weight: 800; margin: 12px 0; flex-wrap: wrap; }
+  .flow span { cursor: pointer; }
+  .flow .arr { color: var(--gold); font-size: 18px; cursor: default; }
   .flow .say { color: var(--ember); }
   .flow-note { text-align:center; font-size: 13.5px; color: var(--ink-soft); }
 
   /* ---------- Quiz ---------- */
-  .quiz-q {
-    text-align: center; margin: 10px 0 16px;
-  }
-  .quiz-q .q-glyph { font-size: 84px; font-weight: 800; line-height: 1.2; }
+  .quiz-q { text-align: center; margin: 10px 0 16px; }
+  .quiz-q .q-glyph { font-size: 84px; font-weight: 800; line-height: 1.2; cursor: pointer; }
   .quiz-q .q-text { font-size: 17px; font-weight: 600; margin-top: 4px; }
   .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .quiz-opts.single { grid-template-columns: 1fr; }
-  .opt {
-    border: 1.5px solid var(--line); background: var(--card); border-radius: 12px;
-    padding: 14px 10px; font-size: 18px; font-weight: 700; cursor: pointer;
-    font-family: inherit; color: var(--ink); text-align:center;
-  }
+  .opt { border: 1.5px solid var(--line); background: var(--card); border-radius: 12px; padding: 14px 10px; font-size: 18px; font-weight: 700; cursor: pointer; color: var(--ink); text-align:center; }
   .opt.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
   .opt.wrong { background: var(--ember-soft); border-color: var(--ember); color: var(--ember); }
+  .listen-btn { width: 110px; height: 110px; border-radius: 50%; border: 2px dashed var(--gold); background: var(--gold-soft); font-size: 48px; cursor: pointer; margin: 4px auto 6px; display:block; }
+  .listen-btn:active { transform: scale(0.95); }
+  .kr-opts .opt { font-size: 26px; }
+  .hear-btn { margin-top: 8px; border: 1.5px solid var(--primary); background: var(--card); color: var(--primary); border-radius: 20px; padding: 6px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
   .quiz-fb { text-align:center; font-size: 15px; font-weight: 600; min-height: 24px; margin-top: 12px; }
   .quiz-fb.good { color: var(--green); }
   .quiz-fb.bad { color: var(--ember); }
   .quiz-score { text-align:center; font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
 
   /* ---------- Buttons / nav ---------- */
-  .btn {
-    display: block; width: 100%; border: none; border-radius: 14px;
-    background: var(--primary); color: #fff; font-size: 17px; font-weight: 700;
-    padding: 15px; cursor: pointer; font-family: inherit; margin-top: 16px;
-  }
+  .btn { display: block; width: 100%; border: none; border-radius: 14px; background: var(--primary); color: #fff; font-size: 17px; font-weight: 700; padding: 15px; cursor: pointer; margin-top: 16px; }
   .btn:active { opacity: 0.85; }
   .btn.ghost { background: var(--card); color: var(--primary); border: 1.5px solid var(--primary); }
   .btn.ember { background: var(--ember); }
-  .btn:disabled { background: var(--line); color: var(--ink-soft); cursor: default; }
 
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-    background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: rgba(255,255,255,0.97); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
   .bottom-inner { max-width: 640px; margin: 0 auto; display: flex; gap: 10px; }
   .bottom-inner .btn { margin-top: 0; }
 
-  /* ---------- Stage picker ---------- */
+  /* ---------- Stage list ---------- */
   .stage-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-  .stage-item {
-    display:flex; align-items:center; gap: 14px;
-    border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px;
-    cursor: pointer; background: var(--card);
-  }
-  .stage-item .num {
-    width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-    display:flex; align-items:center; justify-content:center;
-    font-size: 20px; font-weight: 800; background: var(--primary-soft); color: var(--primary);
-  }
+  .stage-item { display:flex; align-items:center; gap: 14px; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; background: var(--card); }
+  .stage-item.static { cursor: default; }
+  .stage-item .num { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; display:flex; align-items:center; justify-content:center; font-size: 20px; font-weight: 800; background: var(--primary-soft); color: var(--primary); }
   .stage-item.done .num { background: var(--green-soft); color: var(--green); }
   .stage-item .info { flex: 1; }
   .stage-item .t { font-size: 16px; font-weight: 700; }
   .stage-item .d { font-size: 12.5px; color: var(--ink-soft); }
   .stage-item .check { font-size: 18px; }
+  .streak { display:inline-flex; align-items:center; gap:6px; background: var(--ember-soft); color: var(--ember); font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; margin-left: 6px; }
 
-  .badge-done {
-    text-align:center; padding: 6px 0 2px;
-  }
+  .badge-done { text-align:center; padding: 6px 0 2px; }
   .badge-done .big { font-size: 56px; }
-  .badge-done .t { font-size: 20px; font-weight: 800; color: var(--green); margin-top: 4px; }
+  .badge-done .t { font-size: 20px; font-weight: 800; margin-top: 4px; }
 
-  table.mini {
-    width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px;
-  }
+  table.mini { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px; }
   table.mini th, table.mini td { border: 1px solid var(--line); padding: 8px 6px; text-align: center; }
   table.mini th { background: var(--primary-soft); color: var(--primary); font-size: 12.5px; letter-spacing: 0.05em; }
-  table.mini td.big { font-size: 24px; font-weight: 800; }
+  table.mini td.big { font-size: 24px; font-weight: 800; cursor: pointer; }
 
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
+  .voice-tip { display:none; background: var(--ember-soft); color: var(--ember); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; margin-bottom: 16px; }
+  .voice-tip.show { display:block; }
+
+  footer { text-align:center; font-size: 12px; color: var(--ink-soft); padding: 10px 0 20px; }
+
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 
 <header>
   <div class="head-row">
-    <div class="brand">HANDAM <b>·</b> READ HANGUL</div>
-    <div class="stage-label" id="stageLabel">Start</div>
+    <button class="brand" onclick="goLanding()">READ <b>·</b> HANGUL</button>
+    <div class="stage-label" id="stageLabel">Free course</div>
   </div>
   <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
 </header>
 
-<main id="app"></main>
+<main>
+  <div class="voice-tip" id="voiceTip">🔈 Your device doesn't seem to have a Korean voice installed, so audio may not play. On iPhone/iPad: Settings → Accessibility → Spoken Content → Voices → Korean. On Android: Settings → Text-to-speech → install Korean.</div>
+  <div id="app"></div>
+</main>
 
 <div class="bottom-nav" id="bottomNav" style="display:none;">
   <div class="bottom-inner">
-    <button class="btn ghost" style="flex:0 0 30%;" onclick="goHome()">Menu</button>
+    <button class="btn ghost" style="flex:0 0 26%;" onclick="goMenu()">Stages</button>
+    <button class="btn ghost" id="prevBtn" style="flex:0 0 18%;" onclick="prevCard()" aria-label="Previous">←</button>
     <button class="btn" id="nextBtn" onclick="nextCard()">Next →</button>
   </div>
 </div>
 
 <script>
 /* =========================================================
-   AUDIO — Korean text-to-speech (works on iPhone/Android)
+   AUDIO — Korean text-to-speech
    ========================================================= */
 let koVoice = null;
 function pickVoice() {
   const vs = speechSynthesis.getVoices();
-  koVoice = vs.find(v => v.lang === 'ko-KR') || vs.find(v => (v.lang||'').startsWith('ko')) || null;
+  koVoice = vs.find(v => v.lang === 'ko-KR') || vs.find(v => (v.lang||'').toLowerCase().startsWith('ko')) || null;
+  if (vs.length && !koVoice) document.getElementById('voiceTip').classList.add('show');
+  if (koVoice) document.getElementById('voiceTip').classList.remove('show');
 }
 if ('speechSynthesis' in window) {
   pickVoice();
   speechSynthesis.onvoiceschanged = pickVoice;
+  setTimeout(pickVoice, 1500);
 }
 function say(text, rate) {
   if (!('speechSynthesis' in window)) return;
@@ -262,69 +293,99 @@ function say(text, rate) {
 }
 
 /* =========================================================
-   SYLLABLE MATH — compose Hangul from parts
+   PROGRESS — saved on this device
+   ========================================================= */
+const STORE_KEY = 'readHangul.v1';
+let saved = { done: {}, streak: 0, lastDay: null, lastStage: 0 };
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw) saved = Object.assign(saved, JSON.parse(raw));
+} catch (e) {}
+function persist() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) {}
+}
+function dayKey(d) { return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+function markStudied() {
+  const today = dayKey(new Date());
+  if (saved.lastDay === today) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  saved.streak = (saved.lastDay === dayKey(y)) ? saved.streak + 1 : 1;
+  saved.lastDay = today;
+  persist();
+}
+function currentStreak() {
+  if (!saved.lastDay) return 0;
+  const today = dayKey(new Date());
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  return (saved.lastDay === today || saved.lastDay === dayKey(y)) ? saved.streak : 0;
+}
+
+/* =========================================================
+   SYLLABLE MATH
    ========================================================= */
 const CHO  = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 const JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
-const JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-function compose(c, v, f) {
-  const ci = CHO.indexOf(c), vi = JUNG.indexOf(v), fi = f ? JONG.indexOf(f) : 0;
-  if (ci < 0 || vi < 0 || fi < 0) return '?';
-  return String.fromCharCode(0xAC00 + (ci * 21 + vi) * 28 + fi);
+function compose(c, v) {
+  const ci = CHO.indexOf(c), vi = JUNG.indexOf(v);
+  if (ci < 0 || vi < 0) return '?';
+  return String.fromCharCode(0xAC00 + (ci * 21 + vi) * 28);
 }
-const ROM_CHO = {'ㄱ':'g','ㄴ':'n','ㄷ':'d','ㄹ':'r','ㅁ':'m','ㅂ':'b','ㅅ':'s','ㅇ':'','ㅈ':'j','ㅎ':'h','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅊ':'ch','ㄲ':'kk','ㄸ':'tt','ㅃ':'pp','ㅆ':'ss','ㅉ':'jj'};
-const ROM_JUNG = {'ㅏ':'a','ㅑ':'ya','ㅓ':'eo','ㅕ':'yeo','ㅗ':'o','ㅛ':'yo','ㅜ':'u','ㅠ':'yu','ㅡ':'eu','ㅣ':'i','ㅐ':'ae','ㅔ':'e','ㅘ':'wa','ㅝ':'wo','ㅚ':'oe/we','ㅟ':'wi','ㅢ':'ui'};
+const ROM_CHO = {'ㄱ':'g','ㄴ':'n','ㄷ':'d','ㄹ':'r','ㅁ':'m','ㅂ':'b','ㅅ':'s','ㅇ':'','ㅈ':'j','ㅎ':'h'};
+const ROM_JUNG = {'ㅏ':'a','ㅑ':'ya','ㅓ':'eo','ㅕ':'yeo','ㅗ':'o','ㅛ':'yo','ㅜ':'u','ㅠ':'yu','ㅡ':'eu','ㅣ':'i'};
 
 /* =========================================================
    LESSON DATA
    ========================================================= */
 const V1 = [
-  {g:'ㅏ', r:'a',  h:'"ah" — father'},
-  {g:'ㅑ', r:'ya', h:'"ya" — yacht'},
-  {g:'ㅓ', r:'eo', h:'"uh" — run'},
-  {g:'ㅕ', r:'yeo',h:'"yuh" — young'},
-  {g:'ㅗ', r:'o',  h:'"oh" — go'},
-  {g:'ㅛ', r:'yo', h:'"yo" — yogurt'},
-  {g:'ㅜ', r:'u',  h:'"oo" — moon'},
-  {g:'ㅠ', r:'yu', h:'"you"'},
-  {g:'ㅡ', r:'eu', h:'flat lips "uh" — like a grunt'},
-  {g:'ㅣ', r:'i',  h:'"ee" — tree'},
+  {g:'ㅏ', r:'a',  h:'"ah" — father', s:'아'},
+  {g:'ㅑ', r:'ya', h:'"ya" — yacht', s:'야'},
+  {g:'ㅓ', r:'eo', h:'"uh" — run', s:'어'},
+  {g:'ㅕ', r:'yeo',h:'"yuh" — young', s:'여'},
+  {g:'ㅗ', r:'o',  h:'"oh" — go', s:'오'},
+  {g:'ㅛ', r:'yo', h:'"yo" — yogurt', s:'요'},
+  {g:'ㅜ', r:'u',  h:'"oo" — moon', s:'우'},
+  {g:'ㅠ', r:'yu', h:'"you"', s:'유'},
+  {g:'ㅡ', r:'eu', h:'flat lips, like a grunt', s:'으'},
+  {g:'ㅣ', r:'i',  h:'"ee" — tree', s:'이'},
 ];
 const C1 = [
-  {g:'ㄱ', r:'g / k', h:'gun, kite'},
-  {g:'ㄴ', r:'n',     h:'nose'},
-  {g:'ㄷ', r:'d / t', h:'door'},
-  {g:'ㄹ', r:'r / l', h:'soft r, tongue tap'},
-  {g:'ㅁ', r:'m',     h:'mouth (it\'s a box!)'},
-  {g:'ㅂ', r:'b / p', h:'bucket'},
-  {g:'ㅅ', r:'s',     h:'sun'},
-  {g:'ㅇ', r:'silent*',h:'silent at start · "ng" at end'},
-  {g:'ㅈ', r:'j',     h:'juice'},
-  {g:'ㅎ', r:'h',     h:'hat (it wears one)'},
+  {g:'ㄱ', r:'g / k', h:'gun, kite', s:'그'},
+  {g:'ㄴ', r:'n',     h:'nose', s:'느'},
+  {g:'ㄷ', r:'d / t', h:'door', s:'드'},
+  {g:'ㄹ', r:'r / l', h:'soft r, tongue tap', s:'르'},
+  {g:'ㅁ', r:'m',     h:'mouth (it\'s a box!)', s:'므'},
+  {g:'ㅂ', r:'b / p', h:'bucket', s:'브'},
+  {g:'ㅅ', r:'s',     h:'sun', s:'스'},
+  {g:'ㅇ', r:'silent*',h:'silent at start · "ng" at the bottom', s:'응', x:'"ng" at the bottom'},
+  {g:'ㅈ', r:'j',     h:'juice', s:'즈'},
+  {g:'ㅎ', r:'h',     h:'hat (it wears one)', s:'흐'},
 ];
 const C2 = [
-  {g:'ㅋ', r:'k', h:'ㄱ + extra air'},
-  {g:'ㅌ', r:'t', h:'ㄷ + extra air'},
-  {g:'ㅍ', r:'p', h:'ㅂ + extra air'},
-  {g:'ㅊ', r:'ch',h:'ㅈ + extra air'},
+  {g:'ㅋ', r:'k', h:'ㄱ + extra air', s:'크'},
+  {g:'ㅌ', r:'t', h:'ㄷ + extra air', s:'트'},
+  {g:'ㅍ', r:'p', h:'ㅂ + extra air', s:'프'},
+  {g:'ㅊ', r:'ch',h:'ㅈ + extra air', s:'츠'},
 ];
 const C3 = [
-  {g:'ㄲ', r:'kk', h:'tight "g" — no air'},
-  {g:'ㄸ', r:'tt', h:'tight "d"'},
-  {g:'ㅃ', r:'pp', h:'tight "b"'},
-  {g:'ㅆ', r:'ss', h:'tight "s"'},
-  {g:'ㅉ', r:'jj', h:'tight "j"'},
+  {g:'ㄲ', r:'kk', h:'tight "g" — no air', s:'끄'},
+  {g:'ㄸ', r:'tt', h:'tight "d"', s:'뜨'},
+  {g:'ㅃ', r:'pp', h:'tight "b"', s:'쁘'},
+  {g:'ㅆ', r:'ss', h:'tight "s"', s:'쓰'},
+  {g:'ㅉ', r:'jj', h:'tight "j"', s:'쯔'},
 ];
 const V2 = [
-  {g:'ㅐ', r:'ae', h:'"eh" — bed'},
-  {g:'ㅔ', r:'e',  h:'"eh" — same sound today!'},
-  {g:'ㅘ', r:'wa', h:'"wah" — water'},
-  {g:'ㅝ', r:'wo', h:'"wuh" — wonder'},
-  {g:'ㅚ', r:'we', h:'"weh"'},
-  {g:'ㅟ', r:'wi', h:'"wee"'},
-  {g:'ㅢ', r:'ui', h:'"uh-ee" fast'},
+  {g:'ㅐ', r:'ae', h:'"eh" — bed', s:'애'},
+  {g:'ㅔ', r:'e',  h:'"eh" — same sound today!', s:'에'},
+  {g:'ㅒ', r:'yae',h:'"yeh"', s:'얘'},
+  {g:'ㅖ', r:'ye', h:'"yeh" — same as ㅒ', s:'예'},
+  {g:'ㅘ', r:'wa', h:'"wah" — water', s:'와'},
+  {g:'ㅝ', r:'wo', h:'"wuh" — wonder', s:'워'},
+  {g:'ㅙ', r:'wae',h:'"weh" — wedding', s:'왜'},
+  {g:'ㅞ', r:'we', h:'"weh" — same sound', s:'웨'},
+  {g:'ㅚ', r:'oe', h:'"weh" — same sound', s:'외'},
+  {g:'ㅟ', r:'wi', h:'"wee"', s:'위'},
+  {g:'ㅢ', r:'ui', h:'"uh-ee" fast', s:'의'},
 ];
-
 const MENU_WORDS = [
   {kr:'갈비',   rom:'gal-bi',        en:'marinated short ribs'},
   {kr:'불고기', rom:'bul-go-gi',     en:'marinated beef'},
@@ -334,39 +395,51 @@ const MENU_WORDS = [
   {kr:'냉면',   rom:'naeng-myeon',   en:'cold noodles'},
   {kr:'비빔밥', rom:'bi-bim-bap',    en:'mixed rice bowl'},
   {kr:'된장찌개', rom:'doen-jang-jji-gae', en:'soybean paste stew'},
+  {kr:'떡볶이', rom:'tteok-bo-kki',  en:'spicy rice cakes'},
   {kr:'소주',   rom:'so-ju',         en:'soju'},
-  {kr:'맥주',   rom:'maek-ju',       en:'beer'},
   {kr:'물',     rom:'mul',           en:'water'},
   {kr:'밥',     rom:'bap',           en:'rice'},
 ];
 
+const PHRASES = [
+  {kr:'안녕하세요', rom:'an-nyeong-ha-se-yo', en:'hello'},
+  {kr:'감사합니다', rom:'gam-sa-ham-ni-da',   en:'thank you'},
+  {kr:'괜찮아요',   rom:'gwaen-cha-na-yo',    en:"it's okay / I'm fine"},
+  {kr:'주세요',     rom:'ju-se-yo',           en:'please give me…'},
+  {kr:'얼마예요?',  rom:'eol-ma-ye-yo',       en:'how much is it?'},
+  {kr:'화장실',     rom:'hwa-jang-shil',      en:'restroom'},
+  {kr:'입구',       rom:'ip-kku',             en:'entrance'},
+  {kr:'출구',       rom:'chul-gu',            en:'exit'},
+  {kr:'계산서',     rom:'gye-san-seo',        en:'the bill / check'},
+  {kr:'사랑해요',   rom:'sa-rang-hae-yo',     en:'I love you'},
+];
+
 /* =========================================================
-   STAGES — each stage is a list of "cards"
+   STAGES
    ========================================================= */
 const STAGES = [
 {
-  id:'s0', title:'Why Hangul is easier than you think', desc:'The 10-minute promise', label:'Intro',
+  id:'s0', title:'Why Hangul is easy', desc:'Blocks, not pictures · 3 min', label:'Stage 0 · Intro',
   cards:[
     {html:()=>`
       <div class="card">
-        <span class="eyebrow ember">Start here</span>
-        <h1>You can learn to read Korean.<br>For real.</h1>
-        <p class="lede">Not "someday." This week.</p>
-        <p>Korean writing (<span class="kr">한글 / Hangul</span>) is <span class="hl">not like Chinese</span>. There are no thousands of characters to memorize. It's an <b>alphabet</b> — about 24 basic letters — invented in 1443 by King Sejong specifically so ordinary people could learn it fast.</p>
-        <p>The famous saying at the time: <i>"A wise person can learn it in a morning; even a slow person, in ten days."</i></p>
+        <span class="eyebrow ember">Stage 0</span>
+        <h1>It's an alphabet.<br>Not a picture language.</h1>
+        <p>Korean writing (<span class="kr" onclick="say('한글')">한글 / Hangul</span>) is <span class="hl">not like Chinese</span>. There are no thousands of characters to memorize — just about 24 basic letters.</p>
+        <p>It was invented in 1443 by King Sejong so ordinary people could learn to read quickly. The saying at the time: <i>a wise person learns it in a morning; anyone else, in ten days.</i></p>
       </div>
       <div class="card">
         <h2>The one big difference</h2>
-        <p>English writes letters in a line: <b>b-a-p</b>.</p>
-        <p>Korean stacks letters into <span class="hl">square blocks</span>, one block = one syllable:</p>
+        <p>English writes letters in a line: <b>b-a-p</b>. Korean stacks them into <span class="hl">square blocks</span> — one block = one syllable:</p>
         <div class="hero-glyph" onclick="say('밥')">밥</div>
-        <div class="hero-sub">Tap it! ㅂ(b) + ㅏ(a) + ㅂ(p) stacked = 밥 "bap" (rice)</div>
-        <p>So <span class="kr">불고기</span> looks mysterious now — but it's just <b>3 blocks = 3 syllables</b>: bul · go · gi. Once you know the letters, you can sound out <i>anything</i>, even words you've never seen.</p>
+        <div class="hero-sub">Tap to hear it. ㅂ(b) + ㅏ(a) + ㅂ(p) stacked = 밥 "bap" (rice)</div>
+        <p>So <span class="kr" onclick="say('불고기')">불고기</span> <span style="font-size:12px;color:var(--ink-soft);">(marinated beef)</span> looks mysterious now — but it's just <b>3 blocks = 3 syllables</b>: bul · go · gi. Once you know the letters, you can sound out <i>any</i> word, even ones you've never seen.</p>
       </div>
       <div class="card">
-        <h2>The plan</h2>
-        <p>① Vowels → ② Consonants → ③ Building blocks → ④ Power letters → ⑤ Combo vowels → ⑥ Bottom letters (받침) → ⑦ The linking rule → ⑧ <b>Read the Handam menu.</b></p>
-        <p>Every letter is tappable — <span class="hl">tap to hear it spoken</span>. Turn your sound on 🔊</p>
+        <h2>Reading the little grey words</h2>
+        <p>Under many Korean words you'll see a small English meaning: <span class="kr" onclick="say('물')">물</span> <span style="font-size:12px;color:var(--ink-soft);">(water)</span>.</p>
+        <p>Sometimes there's a slash: <span class="kr" onclick="say('상')">상</span> <span style="font-size:12px;color:var(--ink-soft);">(table / prize)</span>. That's not a mistake — it's <span class="hl">one word with more than one meaning</span>, like English <b>bat</b> (animal / baseball bat). Koreans know which one from context.</p>
+        <p>Short, one-block words are especially likely to have several meanings. Don't worry about memorizing them — this course is about <b>reading the sounds</b>. Meanings are a bonus.</p>
       </div>`},
   ]
 },
@@ -378,33 +451,34 @@ const STAGES = [
         <span class="eyebrow">Stage 1</span>
         <h1>Vowels: sticks and branches</h1>
         <p>Every vowel is built from simple lines. Two rules make them easy:</p>
-        <p>① <b>Vertical vowels</b> (tall stick: ㅏ ㅓ ㅣ...) sit to the <span class="hl">right</span> of a consonant.<br>
-           ② <b>Horizontal vowels</b> (flat stick: ㅗ ㅜ ㅡ) sit <span class="hl">below</span> a consonant.</p>
-        <p>And here's a pattern gift: <b>add a second small branch = add a "y" sound.</b> ㅏ(a) → ㅑ(ya). ㅗ(o) → ㅛ(yo). One rule, four letters free.</p>
+        <p>① <b>Tall vowels</b> (ㅏ ㅓ ㅣ...) sit to the <span class="hl">right</span> of a consonant.<br>
+           ② <b>Flat vowels</b> (ㅗ ㅜ ㅡ...) sit <span class="hl">below</span> a consonant.</p>
+        <p>A pattern gift: <b>add a second small branch = add a "y" sound.</b> ㅏ(a) → ㅑ(ya). ㅗ(o) → ㅛ(yo). One rule, four letters free.</p>
       </div>
       <div class="card">
-        <h2>Tap each one 🔊</h2>
+        <h2>Tap to hear each one 🔊</h2>
         <div class="tile-grid" id="v1grid"></div>
-        <div class="tap-note">🔊 Tap a tile to hear it. Repeat out loud 2–3 times — your mouth learns faster than your eyes.</div>
+        <div class="tap-note">🔊 Notice: the tile shows ㅏ, but it plays 아. That's because a vowel <b>is</b> a sound all by itself — open your mouth, let your voice flow, and that's "a". The little circle in 아 adds no sound at all. The next page explains why it's there.</div>
       </div>`,
-      mount:()=>renderTiles('v1grid', V1, g=>'ㅇ'+({'ㅏ':'아','ㅑ':'야','ㅓ':'어','ㅕ':'여','ㅗ':'오','ㅛ':'요','ㅜ':'우','ㅠ':'유','ㅡ':'으','ㅣ':'이'})[g].slice(0), g=>({'ㅏ':'아','ㅑ':'야','ㅓ':'어','ㅕ':'여','ㅗ':'오','ㅛ':'요','ㅜ':'우','ㅠ':'유','ㅡ':'으','ㅣ':'이'})[g])
+      mount:()=>renderTiles('v1grid', V1)
     },
     {html:()=>`
       <div class="card">
         <span class="eyebrow gold">Key secret #1</span>
         <h1>The invisible ㅇ</h1>
-        <p>Here's something that confuses everyone at first — and once you know it, everything clicks:</p>
-        <p><span class="hl">A vowel can never stand alone in a block.</span> Every block must start with a consonant. So when a syllable starts with only a vowel sound, Korean puts a <b>silent placeholder</b> in the consonant seat: the circle <span class="kr">ㅇ</span>.</p>
+        <p>This confuses everyone at first — and once you get it, everything clicks:</p>
+        <p><span class="hl">A vowel can never stand alone in a block.</span> Every block must start with a consonant. So when a syllable starts with only a vowel sound, Korean fills the consonant seat with a <b>silent placeholder</b>: the circle <span class="kr">ㅇ</span>.</p>
         <div class="flow">
-          <span>ㅏ</span><span class="arr">→ written as →</span><span class="say" onclick="say('아')">아</span>
+          <span>ㅏ</span><span class="arr">written as</span><span class="say" onclick="say('아')">아</span>
         </div>
         <div class="flow-note">The ㅇ makes no sound here. 아 is just "a".</div>
-        <p style="margin-top:12px;">So the vowel chart you'll see in real Korean is actually written:</p>
-        <div class="flow" style="font-size:34px; gap:6px;">
+        <p style="margin-top:12px;">So why is ㅏ pronounced "a" when it has no ㅇ? Because the ㅇ adds nothing: <span class="hl">ㅏ and 아 are the exact same sound.</span> ㅏ is the letter by itself (like in a chart); 아 is how that same sound is <i>written</i> in a real word.</p>
+        <p style="margin-top:12px;">So the vowels you'll see in real Korean look like this:</p>
+        <div class="flow" style="font-size:32px; gap:6px;">
           <span onclick="say('아')">아</span><span onclick="say('야')">야</span><span onclick="say('어')">어</span><span onclick="say('여')">여</span><span onclick="say('오')">오</span><span onclick="say('요')">요</span><span onclick="say('우')">우</span><span onclick="say('유')">유</span><span onclick="say('으')">으</span><span onclick="say('이')">이</span>
         </div>
-        <div class="flow-note">a · ya · eo · yeo · o · yo · u · yu · eu · i — tap any of them!</div>
-        <p style="margin-top:12px;">⚠️ One more thing about ㅇ: it's silent <b>only at the start</b> of a block. At the <b>bottom</b> of a block it says <span class="hl">"ng"</span> (like si<b>ng</b>). More on that in Stage 6.</p>
+        <div class="flow-note">a · ya · eo · yeo · o · yo · u · yu · eu · i — tap any!</div>
+        <p style="margin-top:12px;">⚠️ ㅇ is silent <b>only at the start</b> of a block. At the <b>bottom</b> it says <span class="hl">"ng"</span> (like si<b>ng</b>). More in Stage 6.</p>
       </div>`},
     {quiz:[
       {q:'ㅏ', qt:'What sound is this?', opts:['a','o','u','i'], a:0, tts:'아'},
@@ -412,7 +486,8 @@ const STAGES = [
       {q:'ㅓ', qt:'What sound is this?', opts:['o ("oh")','a ("ah")','eo ("uh")','i ("ee")'], a:2, tts:'어'},
       {q:'ㅠ', qt:'What sound is this?', opts:['yo','yu','ya','yeo'], a:1, tts:'유'},
       {q:'아', qt:'Why is there a circle here?', opts:['It says "ng"','It\'s silent — a placeholder','It says "o"','Decoration'], a:1, single:true, tts:'아'},
-      {q:'이', qt:'Read this block:', opts:['i ("ee")','eu','a','u'], a:0, tts:'이'},
+      {q:'이', qt:'How does this block sound?', opts:['i ("ee")','eu','a','u'], a:0, tts:'이'},
+      {listen:true, tts:'어', qt:'Which vowel did you hear?', opts:['어','오','우','아'], a:0},
     ]},
   ]
 },
@@ -423,22 +498,34 @@ const STAGES = [
       <div class="card">
         <span class="eyebrow">Stage 2</span>
         <h1>Consonants: shaped like your mouth</h1>
-        <p>Wild fact: the consonants were designed as <b>diagrams of your tongue and lips</b> making each sound. ㄴ (n) is your tongue touching behind your top teeth. ㅁ (m) is your closed lips as a box. They're little pictures of pronunciation.</p>
+        <p>The consonants were designed as <b>diagrams of your tongue and lips</b> making each sound. ㄴ (n) is your tongue touching behind your top teeth. ㅁ (m) is your closed lips drawn as a box.</p>
       </div>
       <div class="card">
-        <h2>Tap each one 🔊</h2>
+        <span class="eyebrow gold">The big idea</span>
+        <h2>Vowels are sounds. Consonants shape them.</h2>
+        <p>A <b>vowel</b> can be heard all on its own — that's why ㅏ simply says "a".</p>
+        <p>A <b>consonant</b> can't. It's just how your lips or tongue <i>start</i> a sound. Try saying "b" with no vowel at all — you can't. English sneaks in a vowel too: we say "bee".</p>
+        <p>Korean does the same thing, using its quietest, most neutral vowel <span class="kr" onclick="say('으')">ㅡ</span> (eu). It sits <b>underneath</b> the consonant, so you can hear it:</p>
+        <div class="flow" style="gap:14px;">
+          <span class="w" onclick="say('그')">그<span class="mean">ㄱ + ㅡ</span></span>
+          <span class="w" onclick="say('느')">느<span class="mean">ㄴ + ㅡ</span></span>
+          <span class="w" onclick="say('드')">드<span class="mean">ㄷ + ㅡ</span></span>
+          <span class="w" onclick="say('르')">르<span class="mean">ㄹ + ㅡ</span></span>
+        </div>
+        <div class="flow-note">geu · neu · deu · reu — tap each one. Listen to the very <b>start</b> of the sound; that's the consonant.</div>
+        <p style="margin-top:12px;">💡 Fun fact: Koreans also have names for each letter (ㄱ is "기역 giyeok", ㄴ is "니은 nieun"), just like English says "bee" for B. You don't need them to read — the 그 / 느 sound is all you need.</p>
+      </div>
+      <div class="card">
+        <h2>Tap to hear each one 🔊</h2>
         <div class="tile-grid" id="c1grid"></div>
-        <div class="tap-note">🔊 Each tile plays the consonant + "a" (가 = "ga") so you can hear it clearly.</div>
+        <div class="tap-note">🔊 Each tile plays the consonant with the quiet ㅡ underneath: ㄱ → 그 (geu), ㄴ → 느 (neu). The ㅇ tile plays 응 (eung) so you can hear its "ng" job.</div>
       </div>
       <div class="card">
-        <h2>Two flexible letters</h2>
-        <p><span class="kr">ㄱ ㄷ ㅂ ㅈ</span> sound between g/k, d/t, b/p, j/ch — softer than English. Don't stress about it; either way, people understand.</p>
+        <h2>Two flexible ideas</h2>
+        <p><span class="kr">ㄱ ㄷ ㅂ ㅈ</span> sit between g/k, d/t, b/p, j/ch — softer than English. Either way, people understand you.</p>
         <p><span class="kr">ㄹ</span> is between r and l — a quick tongue tap, like the "tt" in American "wa<b>t</b>er".</p>
       </div>`,
-      mount:()=>renderTiles('c1grid', C1, null, g=>{
-        const map={'ㄱ':'가','ㄴ':'나','ㄷ':'다','ㄹ':'라','ㅁ':'마','ㅂ':'바','ㅅ':'사','ㅇ':'아','ㅈ':'자','ㅎ':'하'};
-        return map[g];
-      })
+      mount:()=>renderTiles('c1grid', C1)
     },
     {quiz:[
       {q:'ㅁ', qt:'What sound?', opts:['b','m','n','s'], a:1, tts:'므'},
@@ -456,24 +543,22 @@ const STAGES = [
     {html:()=>`
       <div class="card">
         <span class="eyebrow">Stage 3</span>
-        <h1>Now build syllables</h1>
+        <h1>Building your first syllables</h1>
         <p>Two layouts, based on the vowel's shape:</p>
         <table class="mini">
           <tr><th>Vowel type</th><th>Layout</th><th>Example</th></tr>
-          <tr><td>Tall (ㅏㅓㅣ ㅑㅕ)</td><td>side by side</td><td class="big" onclick="say('나')">나 = ㄴ+ㅏ</td></tr>
-          <tr><td>Flat (ㅗㅜㅡ ㅛㅠ)</td><td>stacked</td><td class="big" onclick="say('노')">노 = ㄴ+ㅗ</td></tr>
+          <tr><td>Tall (ㅏㅓㅣㅑㅕ)</td><td>side by side</td><td class="big" onclick="say('나')">나 = ㄴ+ㅏ</td></tr>
+          <tr><td>Flat (ㅗㅜㅡㅛㅠ)</td><td>stacked</td><td class="big" onclick="say('노')">노 = ㄴ+ㅗ</td></tr>
         </table>
-        <p style="margin-top:12px;">That's it. Read each block left→right, top→bottom, then move to the next block.</p>
-        <div class="flow">
-          <span onclick="say('나무')">나무</span><span class="arr">=</span><span>na + mu</span>
-        </div>
-        <div class="flow-note">나무 = tree. You just read a Korean word. 🎉</div>
+        <p style="margin-top:12px;">Read each block left→right, top→bottom, then move to the next block.</p>
+        <div class="flow"><span class="w" onclick="say('나무')">나무<span class="mean">(tree)</span></span><span class="arr">=</span><span class="say">na + mu</span></div>
+        <div class="flow-note">You just read a Korean word. 🎉</div>
       </div>`},
     {html:()=>`
       <div class="card builder">
         <span class="eyebrow gold">Play</span>
         <h2>Syllable Builder</h2>
-        <p style="color:var(--ink-soft); font-size:14px;">Pick a consonant and a vowel. Tap the big block to hear it.</p>
+        <p style="color:var(--ink-soft); font-size:14px;">Pick any consonant and vowel and see what block you get. Tap the big block to hear it again.</p>
         <div class="builder-result" id="buildRes" onclick="playBuild()">?</div>
         <div class="builder-rom" id="buildRom">pick letters below</div>
         <div class="builder-row-label">Consonant</div>
@@ -482,13 +567,32 @@ const STAGES = [
         <div class="chip-row" id="buildV"></div>
       </div>`,
       mount:mountBuilder},
+    {html:()=>`
+      <div class="card">
+        <span class="eyebrow gold">Heads-up</span>
+        <h1>3 letters that shift a little</h1>
+        <p>Korean is very regular, but a few letters change slightly depending on their neighbors. Knowing these now saves a lot of "huh?" later.</p>
+        <h2 style="margin-top:14px;">① ㅅ + ㅣ = "shi"</h2>
+        <p>Before the "ee" sound, ㅅ turns into "sh". So 시 is <b>shi</b>, not "si".</p>
+        <div class="flow"><span class="w" onclick="say('시')">시<span class="mean">(o'clock / poem)</span></span><span class="arr">=</span><span class="say">shi</span></div>
+        <h2 style="margin-top:14px;">② ㄱ ㄷ ㅂ ㅈ: soft at the start, voiced in the middle</h2>
+        <p>At the start of a word they sound close to k / t / p / ch (but softer). Between two vowels they become g / d / b / j.</p>
+        <div class="flow"><span class="w" onclick="say('고기')">고기<span class="mean">(meat)</span></span><span class="arr">≈</span><span class="say">ko-gi</span></div>
+        <div class="flow-note">Same letter ㄱ, two slightly different sounds. Tap and listen closely.</div>
+        <h2 style="margin-top:14px;">③ ㄹ: "r" between vowels, "l" at the end</h2>
+        <div class="flow"><span class="w" onclick="say('다리')">다리<span class="mean">(leg / bridge)</span></span><span class="arr">=</span><span class="say">da-ri</span></div>
+        <div class="flow"><span class="w" onclick="say('물')">물<span class="mean">(water)</span></span><span class="arr">=</span><span class="say">mul</span></div>
+        <p style="margin-top:10px;">No need to stress — even if you get these "wrong", Koreans will understand you. They just make you sound more natural.</p>
+      </div>`},
     {quiz:[
-      {q:'가', qt:'Read this block:', opts:['ga','na','go','da'], a:0, tts:'가'},
-      {q:'소', qt:'Read this block:', opts:['su','sa','so','seo'], a:2, tts:'소'},
-      {q:'미', qt:'Read this block:', opts:['ma','mi','mo','mu'], a:1, tts:'미'},
-      {q:'두', qt:'Read this block:', opts:['do','da','deu','du'], a:3, tts:'두'},
-      {q:'나라', qt:'Read this word (2 blocks):', opts:['na-ra','ma-ra','na-da','ra-na'], a:0, tts:'나라'},
-      {q:'가수', qt:'Read this word ("singer"):', opts:['ga-su','ka-so','ga-so','geo-su'], a:0, tts:'가수'},
+      {q:'시', qt:'How does this block sound?', opts:['si','shi','sa','chi'], a:1, tts:'시', en:"o'clock / poem"},
+      {listen:true, tts:'나무', qt:'Which word did you hear?', opts:['나무','너무','나라','마무'], a:0},
+      {q:'가', qt:'How does this block sound?', opts:['ga','na','go','da'], a:0, tts:'가'},
+      {q:'소', qt:'How does this block sound?', opts:['su','sa','so','seo'], a:2, tts:'소', en:'cow'},
+      {q:'미', qt:'How does this block sound?', opts:['ma','mi','mo','mu'], a:1, tts:'미'},
+      {q:'두', qt:'How does this block sound?', opts:['do','da','deu','du'], a:3, tts:'두'},
+      {q:'나라', qt:'How does this word sound?', opts:['na-ra','ma-ra','na-da','ra-na'], a:0, tts:'나라', en:'country'},
+      {q:'가수', qt:'How does this word sound?', opts:['ga-su','ka-so','ga-so','geo-su'], a:0, tts:'가수', en:'singer'},
     ]},
   ]
 },
@@ -499,23 +603,31 @@ const STAGES = [
       <div class="card">
         <span class="eyebrow">Stage 4</span>
         <h1>Same letters, more power</h1>
-        <p>Good news: <b>zero new shapes to learn.</b> Korean upgrades basic consonants two ways:</p>
-        <p>① <span class="hl">Add a stroke = add a puff of air.</span> Hold your palm in front of your mouth — you should feel breath:</p>
+        <p>Good news: <b>almost no new shapes.</b> Korean upgrades basic consonants two ways:</p>
+        <p>① <span class="hl">Add a stroke = add a puff of air.</span> If you hold your palm in front of your mouth, you'll feel a little breath:</p>
         <div class="tile-grid" id="c2grid"></div>
-        <p style="margin-top:14px;">② <span class="hl">Double the letter = tense, tight sound.</span> No air at all, throat tight — like the "k" in "s<b>k</b>y":</p>
+        <p style="margin-top:14px;">② <span class="hl">Double the letter = tense, tight sound.</span> No air, throat tight — like the "k" in "s<b>k</b>y":</p>
         <div class="tile-grid" id="c3grid"></div>
-        <div class="tap-note">🔊 These show up in food words constantly: 찌개 (jjigae, stew), 떡 (tteok, rice cake), 쌈 (ssam, wrap).</div>
+        <p style="margin-top:14px;">Hear all three versions side by side:</p>
+        <div class="flow" style="gap:14px;">
+          <span class="w" onclick="say('그')">그<span class="mean">soft</span></span>
+          <span class="w" onclick="say('크')">크<span class="mean">+ air</span></span>
+          <span class="w" onclick="say('끄')">끄<span class="mean">tight</span></span>
+        </div>
+        <div class="flow" style="gap:14px;">
+          <span class="w" onclick="say('드')">드<span class="mean">soft</span></span>
+          <span class="w" onclick="say('트')">트<span class="mean">+ air</span></span>
+          <span class="w" onclick="say('뜨')">뜨<span class="mean">tight</span></span>
+        </div>
+        <div class="tap-note">🔊 Like before, each tile plays the letter with the quiet ㅡ (ㅋ → 크, ㄲ → 끄). Compare 그 / 크 / 끄 back to back to hear the difference. These are everywhere in food words: 찌개 (jjigae, stew), 떡 (tteok, rice cake), 쌈 (ssam, wrap).</div>
       </div>`,
-      mount:()=>{
-        renderTiles('c2grid', C2, null, g=>({'ㅋ':'카','ㅌ':'타','ㅍ':'파','ㅊ':'차'})[g]);
-        renderTiles('c3grid', C3, null, g=>({'ㄲ':'까','ㄸ':'따','ㅃ':'빠','ㅆ':'싸','ㅉ':'짜'})[g]);
-      }},
+      mount:()=>{ renderTiles('c2grid', C2); renderTiles('c3grid', C3); }},
     {quiz:[
-      {q:'ㅋ', qt:'What sound?', opts:['g (soft)','k (with air)','kk (tense)','h'], a:1, tts:'카'},
-      {q:'ㅍ', qt:'What sound?', opts:['b','p (with air)','m','pp (tense)'], a:1, tts:'파'},
-      {q:'ㅆ', qt:'What sound?', opts:['s','ss (tense)','j','ch'], a:1, tts:'싸'},
-      {q:'차', qt:'Read this ("tea / car"):', opts:['ja','cha','ka','ta'], a:1, tts:'차'},
-      {q:'찌', qt:'Read this (first block of 찌개, stew):', opts:['ji','chi','jji','si'], a:2, tts:'찌'},
+      {q:'ㅋ', qt:'What sound?', opts:['g (soft)','k (with air)','kk (tense)','h'], a:1, tts:'크'},
+      {q:'ㅍ', qt:'What sound?', opts:['b','p (with air)','m','pp (tense)'], a:1, tts:'프'},
+      {q:'ㅆ', qt:'What sound?', opts:['s','ss (tense)','j','ch'], a:1, tts:'쓰'},
+      {q:'차', qt:'How does this sound?', opts:['ja','cha','ka','ta'], a:1, tts:'차', en:'tea / car'},
+      {q:'찌개', qt:'How does the first block sound?', opts:['ji','chi','jji','si'], a:2, tts:'찌개', en:'stew'},
     ]},
   ]
 },
@@ -528,17 +640,20 @@ const STAGES = [
         <h1>Combo vowels</h1>
         <p>Vowels can combine. The most useful ones:</p>
         <div class="tile-grid" id="v2grid"></div>
-        <div class="tap-note">💡 Relief: <b>ㅐ and ㅔ sound identical</b> in modern Korean ("eh"). Even Koreans have to ask "which spelling?" — like English "there/their".</div>
-        <p style="margin-top:12px;">Also ㅒ(yae) and ㅖ(ye) = "yeh". W-vowels are literally two vowels said fast: ㅗ+ㅏ = ㅘ (o+a → wa).</p>
-        <p>You'll see these in: <span class="kr" onclick="say('냉면')">냉면</span> (naengmyeon), <span class="kr" onclick="say('된장')">된장</span> (doenjang), <span class="kr" onclick="say('돼지')">돼지</span> (dwaeji, pork).</p>
+        <div class="tap-note">💡 Relief: many of these <b>sound the same</b> today. ㅐ = ㅔ ("eh"). ㅒ = ㅖ ("yeh"). ㅙ = ㅞ = ㅚ ("weh"). Even Koreans ask "which spelling?" — like English "there / their".</div>
+        <p style="margin-top:12px;">W-vowels are just two vowels said fast: ㅗ+ㅏ = ㅘ (o + a → wa), ㅜ+ㅓ = ㅝ (u + eo → wo).</p>
+        <p>One odd one: <span class="kr" onclick="say('의사')">ㅢ</span> says "ui" at the start of a word (<span class="kr" onclick="say('의사')">의사</span> <span style="font-size:12px;color:var(--ink-soft);">(doctor)</span>), but just "i" after a consonant (<span class="kr" onclick="say('희망')">희망</span> = hi-mang <span style="font-size:12px;color:var(--ink-soft);">(hope)</span>).</p>
+        <p>You'll see them in <span class="kr" onclick="say('냉면')">냉면</span> (naengmyeon, cold noodles), <span class="kr" onclick="say('된장')">된장</span> (doenjang, soybean paste), <span class="kr" onclick="say('돼지')">돼지</span> (dwaeji, pork).</p>
       </div>`,
-      mount:()=>renderTiles('v2grid', V2, null, g=>({'ㅐ':'애','ㅔ':'에','ㅘ':'와','ㅝ':'워','ㅚ':'외','ㅟ':'위','ㅢ':'의'})[g])
+      mount:()=>renderTiles('v2grid', V2)
     },
     {quiz:[
       {q:'ㅐ', qt:'What sound?', opts:['"ah"','"eh"','"oh"','"oo"'], a:1, tts:'애'},
-      {q:'와', qt:'Read this block:', opts:['wa','wo','o-a','ya'], a:0, tts:'와'},
-      {q:'위', qt:'Read this block:', opts:['wu','we','wi ("wee")','ui'], a:2, tts:'위'},
-      {q:'세', qt:'Read this block:', opts:['sa','se ("seh")','si','so'], a:1, tts:'세'},
+      {q:'와', qt:'How does this block sound?', opts:['wa','wo','o-a','ya'], a:0, tts:'와'},
+      {q:'위', qt:'How does this block sound?', opts:['wu','we','wi ("wee")','ui'], a:2, tts:'위', en:'up / above'},
+      {q:'세', qt:'How does this block sound?', opts:['sa','se ("seh")','si','so'], a:1, tts:'세'},
+      {q:'돼지', qt:'How does this word sound?', opts:['dwae-ji','do-ae-ji','dae-ji','dwi-ji'], a:0, tts:'돼지', en:'pig / pork'},
+      {listen:true, tts:'왜', qt:'Which block did you hear?', opts:['왜','와','워','위'], a:0},
     ]},
   ]
 },
@@ -549,39 +664,50 @@ const STAGES = [
       <div class="card">
         <span class="eyebrow">Stage 6</span>
         <h1>받침 (bat-chim): the basement</h1>
-        <p>A block can have a <b>third letter at the bottom</b> — a final consonant, called <span class="hl">받침</span> ("support"). It closes the syllable:</p>
-        <div class="flow">
-          <span onclick="say('바')">바</span><span class="arr">+ ㅂ =</span><span class="say" onclick="say('밥')">밥</span>
-        </div>
+        <p>A block can have a <b>third letter at the bottom</b> — a final consonant called <span class="hl">받침</span> ("support"). It closes the syllable:</p>
+        <div class="flow"><span onclick="say('바')">바</span><span class="arr">+ ㅂ =</span><span class="say w" onclick="say('밥')">밥<span class="mean">(rice)</span></span></div>
         <div class="flow-note">ba → bap. Tap both to compare!</div>
-        <p style="margin-top:12px;">And remember our circle friend? At the bottom, <span class="kr">ㅇ</span> = <b>"ng"</b>:</p>
-        <div class="flow">
-          <span onclick="say('사')">사</span><span class="arr">+ ㅇ =</span><span class="say" onclick="say('상')">상</span>
-        </div>
+        <p style="margin-top:12px;">Remember the circle? At the bottom, <span class="kr">ㅇ</span> = <b>"ng"</b>:</p>
+        <div class="flow"><span onclick="say('사')">사</span><span class="arr">+ ㅇ =</span><span class="say w" onclick="say('상')">상<span class="mean">(table / prize)</span></span></div>
         <div class="flow-note">sa → sang. Same circle, new job.</div>
       </div>
       <div class="card">
         <h2>The 7-sound shortcut</h2>
-        <p>Here's a huge simplification: no matter which consonant is written at the bottom, <span class="hl">only 7 sounds are possible</span> in that position:</p>
+        <p>No matter which consonant is written at the bottom, <span class="hl">only 7 sounds are possible</span> there:</p>
         <table class="mini">
           <tr><th>Sound</th><th>Written as</th><th>Example</th></tr>
-          <tr><td><b>k</b></td><td>ㄱ ㅋ ㄲ</td><td class="big" onclick="say('국')">국</td></tr>
-          <tr><td><b>n</b></td><td>ㄴ</td><td class="big" onclick="say('산')">산</td></tr>
-          <tr><td><b>t</b></td><td>ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ</td><td class="big" onclick="say('맛')">맛</td></tr>
-          <tr><td><b>l</b></td><td>ㄹ</td><td class="big" onclick="say('물')">물</td></tr>
-          <tr><td><b>m</b></td><td>ㅁ</td><td class="big" onclick="say('밤')">밤</td></tr>
-          <tr><td><b>p</b></td><td>ㅂ ㅍ</td><td class="big" onclick="say('밥')">밥</td></tr>
-          <tr><td><b>ng</b></td><td>ㅇ</td><td class="big" onclick="say('강')">강</td></tr>
+          <tr><td><b>k</b></td><td>ㄱ ㅋ ㄲ</td><td class="big" onclick="say('국')">국<span class="mean">soup</span></td></tr>
+          <tr><td><b>n</b></td><td>ㄴ</td><td class="big" onclick="say('산')">산<span class="mean">mountain</span></td></tr>
+          <tr><td><b>t</b></td><td>ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ</td><td class="big" onclick="say('맛')">맛<span class="mean">taste</span></td></tr>
+          <tr><td><b>l</b></td><td>ㄹ</td><td class="big" onclick="say('물')">물<span class="mean">water</span></td></tr>
+          <tr><td><b>m</b></td><td>ㅁ</td><td class="big" onclick="say('밤')">밤<span class="mean">night / chestnut</span></td></tr>
+          <tr><td><b>p</b></td><td>ㅂ ㅍ</td><td class="big" onclick="say('밥')">밥<span class="mean">rice</span></td></tr>
+          <tr><td><b>ng</b></td><td>ㅇ</td><td class="big" onclick="say('강')">강<span class="mean">river</span></td></tr>
         </table>
-        <p style="margin-top:12px;">So 맛 (taste) is "mat" — the ㅅ becomes a "t" sound at the bottom. Also, final k/t/p are <b>unreleased</b> — cut short, like "cu<b>p</b>" without letting the p pop.</p>
+        <p style="margin-top:12px;">So 맛 (taste) is "mat" — the ㅅ turns into a "t" sound at the bottom. Final k / t / p are <b>unreleased</b>: cut short, like "cu<b>p</b>" without letting the p pop.</p>
+      </div>`},
+    {html:()=>`
+      <div class="card">
+        <span class="eyebrow gold">Bonus</span>
+        <h1>Two letters in the basement</h1>
+        <p>Sometimes you'll see <b>two</b> consonants at the bottom. Nothing to worry about: when the word ends there, <span class="hl">you only pronounce one of them</span>.</p>
+        <div class="flow"><span class="w" onclick="say('닭')">닭<span class="mean">(chicken)</span></span><span class="arr">=</span><span class="say">dak</span></div>
+        <div class="flow-note">ㄹ + ㄱ at the bottom → only the ㄱ is said</div>
+        <div class="flow"><span class="w" onclick="say('값')">값<span class="mean">(price)</span></span><span class="arr">=</span><span class="say">gap</span></div>
+        <div class="flow-note">ㅂ + ㅅ at the bottom → only the ㅂ is said</div>
+        <div class="flow"><span class="w" onclick="say('앉다')">앉다<span class="mean">(to sit)</span></span><span class="arr">=</span><span class="say">an-tta</span></div>
+        <div class="flow-note">ㄴ + ㅈ at the bottom → only the ㄴ is said</div>
+        <p style="margin-top:12px;">There are only about 10 of these combos and they're fairly rare. When a vowel comes next, both letters get used — the second one slides over (that's the next stage!): <span class="kr" onclick="say('닭이')">닭이</span> → "dal-gi".</p>
       </div>`},
     {quiz:[
-      {q:'밥', qt:'Read this ("rice"):', opts:['ba','bap','bam','pab'], a:1, tts:'밥'},
-      {q:'물', qt:'Read this ("water"):', opts:['mu','mul','mun','mol'], a:1, tts:'물'},
-      {q:'강', qt:'What does the bottom ㅇ say?', opts:['silent','"g"','"ng"','"o"'], a:2, tts:'강'},
-      {q:'김', qt:'Read this:', opts:['gim','gin','gip','gil'], a:0, tts:'김'},
-      {q:'맛', qt:'The bottom ㅅ here sounds like:', opts:['s','sh','t','ss'], a:2, tts:'맛'},
-      {q:'찬', qt:'Read this (2nd block of 반찬!):', opts:['chan','jan','cham','chang'], a:0, tts:'찬'},
+      {q:'밥', qt:'How does this sound?', opts:['ba','bap','bam','pab'], a:1, tts:'밥', en:'rice'},
+      {q:'물', qt:'How does this sound?', opts:['mu','mul','mun','mol'], a:1, tts:'물', en:'water'},
+      {q:'강', qt:'What does the bottom ㅇ say?', opts:['silent','"g"','"ng"','"o"'], a:2, tts:'강', en:'river'},
+      {q:'김', qt:'How does this sound?', opts:['gim','gin','gip','gil'], a:0, tts:'김', en:'seaweed'},
+      {q:'맛', qt:'The bottom ㅅ here sounds like:', opts:['s','sh','t','ss'], a:2, tts:'맛', en:'taste'},
+      {q:'책', qt:'How does this sound?', opts:['chaek','jaek','chaem','chaeng'], a:0, tts:'책', en:'book'},
+      {q:'닭', qt:'How does this sound?', opts:['dalg','dak','dal','dag-eu'], a:1, tts:'닭', en:'chicken'},
+      {listen:true, tts:'밤', qt:'Which block did you hear?', opts:['밤','밥','반','방'], a:0},
     ]},
   ]
 },
@@ -592,100 +718,178 @@ const STAGES = [
       <div class="card">
         <span class="eyebrow gold">Key secret #2</span>
         <h1>The linking rule</h1>
-        <p>This is the rule that makes spoken Korean sound different from how it looks — and it's actually simple:</p>
-        <p><span class="hl">If a block ends in a 받침 and the next block starts with silent ㅇ, the 받침 slides over and takes the ㅇ's seat.</span></p>
-        <div class="flow">
-          <span onclick="say('밥이')">밥이</span><span class="arr">sounds like</span><span class="say" onclick="say('바비')">바비</span>
-        </div>
+        <p>This is why spoken Korean sounds different from how it looks — and it's simple:</p>
+        <p><span class="hl">If a block ends in a 받침 and the next block starts with silent ㅇ, the 받침 slides over into the empty seat.</span></p>
+        <div class="flow"><span class="w" onclick="say('밥이')">밥이<span class="mean">(the rice…)</span></span><span class="arr">sounds like</span><span class="say" onclick="say('바비')">바비</span></div>
         <div class="flow-note">bap + i → "ba-bi". The ㅂ jumps into the empty seat.</div>
-        <div class="flow">
-          <span onclick="say('한국어')">한국어</span><span class="arr">sounds like</span><span class="say" onclick="say('한구거')">한구거</span>
-        </div>
-        <div class="flow-note">han-guk-eo → "han-gu-geo" (the Korean language)</div>
-        <div class="flow">
-          <span onclick="say('맛있어요')">맛있어요</span><span class="arr">sounds like</span><span class="say" onclick="say('마시써요')">마시써요</span>
-        </div>
-        <div class="flow-note">"It's delicious!" — mat-iss-eo-yo → "ma-shi-sseo-yo". You'll hear this at every table.</div>
-        <p style="margin-top:12px;">Why does it exist? Same reason English speakers say "an apple" as "a-napple" — mouths are lazy and smooth is faster. Korean just does it consistently, every time.</p>
-        <p>👉 For <b>reading</b>, you don't have to master this on day one. Read block-by-block first; the smoothness comes naturally with listening.</p>
+        <div class="flow"><span class="w" onclick="say('한국어')">한국어<span class="mean">(Korean language)</span></span><span class="arr">sounds like</span><span class="say" onclick="say('한구거')">한구거</span></div>
+        <div class="flow-note">han-guk-eo → "han-gu-geo"</div>
+        <div class="flow"><span class="w" onclick="say('맛있어요')">맛있어요<span class="mean">(it's delicious)</span></span><span class="arr">sounds like</span><span class="say" onclick="say('마시써요')">마시써요</span></div>
+        <div class="flow-note">"It's delicious!" — mat-iss-eo-yo → "ma-shi-sseo-yo"</div>
+        <p style="margin-top:12px;">Same reason English speakers say "an apple" like "a-napple" — smooth is faster. Korean just does it every time.</p>
+        <p>👉 For <b>reading</b>, you don't need to master this on day one. Read block by block first; the smoothness comes with listening.</p>
+      </div>
+      <div class="card">
+        <h2>Two exceptions</h2>
+        <p><b>① A bottom ㅇ ("ng") never slides.</b> It stays where it is:</p>
+        <div class="flow"><span class="w" onclick="say('고양이')">고양이<span class="mean">(cat)</span></span><span class="arr">=</span><span class="say">go-yang-i</span></div>
+        <div class="flow-note">not "go-ya-ngi"</div>
+        <p style="margin-top:12px;"><b>② A bottom ㅎ goes silent</b> before a vowel:</p>
+        <div class="flow"><span class="w" onclick="say('좋아요')">좋아요<span class="mean">(it's good / I like it)</span></span><span class="arr">sounds like</span><span class="say" onclick="say('조아요')">조아요</span></div>
+        <div class="flow-note">jo-a-yo — the ㅎ simply disappears</div>
       </div>`},
     {quiz:[
-      {q:'밥이', qt:'How is this pronounced?', opts:['bap-i (separate)','ba-bi (linked)','bam-i','pa-bi'], a:1, tts:'밥이', single:true},
-      {q:'음악', qt:'"Music" (eum + ak) sounds like:', opts:['eum-ak','eu-mak','eum-mak','em-ak'], a:1, tts:'음악'},
-      {q:'맛있어요', qt:'"Delicious!" sounds like:', opts:['mat-it-eo-yo','ma-shi-sseo-yo','mas-is-eo-yo','ma-di-seo-yo'], a:1, tts:'맛있어요', single:true},
+      {q:'밥이', qt:'How is this pronounced?', opts:['bap-i (separate)','ba-bi (linked)','bam-i','pa-bi'], a:1, tts:'밥이', single:true, en:'the rice…'},
+      {q:'음악', qt:'eum + ak sounds like:', opts:['eum-ak','eu-mak','eum-mak','em-ak'], a:1, tts:'음악', en:'music'},
+      {q:'맛있어요', qt:'This sounds like:', opts:['mat-it-eo-yo','ma-shi-sseo-yo','mas-is-eo-yo','ma-di-seo-yo'], a:1, tts:'맛있어요', single:true, en:"it's delicious"},
+      {q:'좋아요', qt:'This sounds like:', opts:['jo-ha-yo','jot-a-yo','jo-a-yo','cho-ha-yo'], a:2, tts:'좋아요', en:"it's good"},
+      {q:'고양이', qt:'This sounds like:', opts:['go-yang-i','go-ya-ngi','go-yan-gi','ko-yang-yi'], a:0, tts:'고양이', en:'cat'},
     ]},
   ]
 },
 {
-  id:'s8', title:'Read the Handam menu 🥢', desc:'The final challenge', label:'Stage 8 · Menu!',
+  id:'s7b', title:'Sounds that blend', desc:'Why 감사합니다 sounds like "gam-sa-ham-ni-da"', label:'Stage 8 · Blending',
+  cards:[
+    {html:()=>`
+      <div class="card">
+        <span class="eyebrow gold">Key secret #3</span>
+        <h1>When letters bump into each other</h1>
+        <p>You'll hear "thank you" every day in Korea. It's written <span class="kr" onclick="say('감사합니다')">감사합니다</span> — "gam-sa-hap-ni-da"… but nobody says that. Tap it and listen: <b>gam-sa-ham-ni-da</b>.</p>
+        <p>That's because some letters change when they bump into the next block. Three patterns cover almost everything you'll meet:</p>
+      </div>
+      <div class="card">
+        <h2>① Hard + ㄴ/ㅁ → nasal</h2>
+        <p>When a bottom <b>ㅂ / ㄷ / ㄱ</b> meets a next-block <b>ㄴ or ㅁ</b>, it turns into the matching nose sound: ㅂ→ㅁ, ㄷ→ㄴ, ㄱ→ㅇ.</p>
+        <div class="flow"><span class="w" onclick="say('감사합니다')">감사합니다<span class="mean">(thank you)</span></span><span class="arr">→</span><span class="say" onclick="say('감사함니다')">감사함니다</span></div>
+        <div class="flow-note">hap + ni → "ham-ni"</div>
+        <div class="flow"><span class="w" onclick="say('한국말')">한국말<span class="mean">(Korean language)</span></span><span class="arr">→</span><span class="say" onclick="say('한궁말')">한궁말</span></div>
+        <div class="flow-note">guk + mal → "gung-mal"</div>
+        <p style="margin-top:10px;">💡 Every polite sentence ending <span class="kr" onclick="say('입니다')">-ㅂ니다</span> is said "-m-ni-da". You'll hear it constantly.</p>
+      </div>
+      <div class="card">
+        <h2>② Anything + ㅎ → extra air</h2>
+        <p>ㅎ mixes with a neighboring ㄱ ㄷ ㅂ ㅈ and turns them into their "air" versions: ㅋ ㅌ ㅍ ㅊ.</p>
+        <div class="flow"><span class="w" onclick="say('축하해요')">축하해요<span class="mean">(congratulations)</span></span><span class="arr">→</span><span class="say" onclick="say('추카해요')">추카해요</span></div>
+        <div class="flow-note">chuk + ha → "chu-ka"</div>
+        <div class="flow"><span class="w" onclick="say('좋다')">좋다<span class="mean">(to be good)</span></span><span class="arr">→</span><span class="say" onclick="say('조타')">조타</span></div>
+        <div class="flow-note">ㅎ + ㄷ → ㅌ: "jo-ta"</div>
+      </div>
+      <div class="card">
+        <h2>③ After a hard stop → tense</h2>
+        <p>After a bottom <b>ㄱ / ㄷ / ㅂ</b> sound, the next ㄱ ㄷ ㅂ ㅅ ㅈ becomes the tight double version (ㄲ ㄸ ㅃ ㅆ ㅉ).</p>
+        <div class="flow"><span class="w" onclick="say('학교')">학교<span class="mean">(school)</span></span><span class="arr">→</span><span class="say" onclick="say('학꾜')">학꾜</span></div>
+        <div class="flow-note">hak-gyo → "hak-kkyo"</div>
+        <div class="flow"><span class="w" onclick="say('식당')">식당<span class="mean">(restaurant)</span></span><span class="arr">→</span><span class="say" onclick="say('식땅')">식땅</span></div>
+        <div class="flow-note">sik-dang → "sik-ttang"</div>
+        <p style="margin-top:10px;">This one happens so naturally that you'll often do it without trying — your mouth is already "stopped", so the next sound comes out tight.</p>
+      </div>
+      <div class="card">
+        <h2>The honest truth</h2>
+        <p>You do <b>not</b> need to memorize these to read. If you read 감사합니다 as "gam-sa-hap-ni-da", every Korean will still understand you perfectly.</p>
+        <p>These rules explain <span class="hl">why what you hear doesn't always match what you see</span>. Learn to recognize them, and listening gets much easier.</p>
+      </div>`},
+    {quiz:[
+      {q:'감사합니다', qt:'How do Koreans actually say it?', opts:['gam-sa-hap-ni-da','gam-sa-ham-ni-da','gam-sa-hab-i-da','kam-sa-ham-ni-ta'], a:1, tts:'감사합니다', single:true, en:'thank you'},
+      {q:'입니다', qt:'How is it said?', opts:['ip-ni-da','im-ni-da','i-bi-da','in-ni-da'], a:1, tts:'입니다', en:'it is / I am'},
+      {q:'축하해요', qt:'How is it said?', opts:['chuk-ha-hae-yo','chu-ka-hae-yo','chu-ga-hae-yo','juk-ha-hae-yo'], a:1, tts:'축하해요', single:true, en:'congratulations'},
+      {q:'학교', qt:'How is it said?', opts:['hak-gyo','hak-kkyo','ha-gyo','hang-gyo'], a:1, tts:'학교', en:'school'},
+      {listen:true, tts:'감사합니다', qt:'Which phrase did you hear?', opts:['감사합니다','감사해요','안녕하세요','미안합니다'], a:0, single:true},
+    ]},
+  ]
+},
+{
+  id:'s8', title:'Final: read a real menu 🥢', desc:'Korean food words & everyday signs', label:'Stage 9 · Final',
   cards:[
     {html:()=>`
       <div class="card">
         <span class="eyebrow ember">Final stage</span>
         <h1>You can read these now</h1>
-        <p>Every word below is on a Korean BBQ menu. Try to sound each one out <b>before</b> tapping. Block by block — you know every letter.</p>
+        <p>Every word below is on a typical Korean restaurant menu. Try sounding each one out <b>before</b> you tap. Block by block — you know every letter.</p>
         <div id="menuList"></div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Real life</span>
+        <h2>Signs & phrases you'll actually see</h2>
+        <p>Same deal: sound it out first, then tap to check. The orange line shows how each one is actually <i>said</i> — spot the linking and blending rules at work.</p>
+        <div id="phraseList"></div>
       </div>
       <div class="card" style="text-align:center;">
         <h2>And one more…</h2>
-        <div class="hero-glyph" style="color:var(--ember);" onclick="say('한담')">한담</div>
-        <div class="hero-sub">han + dam. Tap it. That's where you work. 🔥</div>
+        <div class="hero-glyph" style="color:var(--ember);" onclick="say('한글')">한글</div>
+        <div class="hero-sub">han + geul. Tap it. The name of the alphabet you just learned.</div>
       </div>`,
       mount:()=>{
-        const el = document.getElementById('menuList');
-        el.innerHTML = MENU_WORDS.map((w,i)=>`
+        const card = w => `
           <div class="word-card" onclick="say('${w.kr}')">
             <div class="word-kr">${w.kr}</div>
-            <div class="word-meta">
-              <div class="word-rom">${w.rom}</div>
-              <div class="word-en">${w.en}</div>
-            </div>
-          </div>`).join('');
+            <div class="word-meta"><div class="word-rom">${w.rom}</div><div class="word-en">${w.en}</div></div>
+          </div>`;
+        document.getElementById('menuList').innerHTML = MENU_WORDS.map(card).join('');
+        document.getElementById('phraseList').innerHTML = PHRASES.map(card).join('');
       }},
     {quiz:[
-      {q:'갈비', qt:'Read it:', opts:['gal-bi','gam-bi','kal-pi','gan-bi'], a:0, tts:'갈비'},
-      {q:'김치', qt:'Read it:', opts:['gim-chi','gin-chi','kim-ji','gim-ja'], a:0, tts:'김치'},
-      {q:'삼겹살', qt:'Read it:', opts:['sam-gyeop-sal','san-gyeo-sal','sam-gyop-san','ssam-gyeop-ssal'], a:0, tts:'삼겹살', single:true},
-      {q:'냉면', qt:'Read it:', opts:['naeng-myeon','nang-myon','naeng-myeong','neng-min'], a:0, tts:'냉면'},
-      {q:'소주', qt:'Read it:', opts:['su-jo','so-ju','sso-ju','seo-ju'], a:1, tts:'소주'},
-      {q:'된장찌개', qt:'Read it:', opts:['doen-jang-jji-gae','don-jang-ji-gae','dwen-chang-chi-ge','doen-yang-jji-gae'], a:0, tts:'된장찌개', single:true},
-      {q:'비빔밥', qt:'Read it:', opts:['bi-bim-bap','bi-bin-bap','pi-pim-pap','bi-bim-bam'], a:0, tts:'비빔밥'},
-      {q:'한담', qt:"Read your restaurant's name:", opts:['han-dam','han-dan','ham-dam','hang-dam'], a:0, tts:'한담'},
+      {q:'갈비', qt:'How does it sound?', opts:['gal-bi','gam-bi','kal-pi','gan-bi'], a:0, tts:'갈비'},
+      {q:'김치', qt:'How does it sound?', opts:['gim-chi','gin-chi','kim-ji','gim-ja'], a:0, tts:'김치'},
+      {q:'삼겹살', qt:'How does it sound?', opts:['sam-gyeop-sal','san-gyeo-sal','sam-gyop-san','ssam-gyeop-ssal'], a:0, tts:'삼겹살', single:true},
+      {q:'냉면', qt:'How does it sound?', opts:['naeng-myeon','nang-myon','naeng-myeong','neng-min'], a:0, tts:'냉면'},
+      {q:'소주', qt:'How does it sound?', opts:['su-jo','so-ju','sso-ju','seo-ju'], a:1, tts:'소주'},
+      {q:'된장찌개', qt:'How does it sound?', opts:['doen-jang-jji-gae','don-jang-ji-gae','dwen-chang-chi-ge','doen-yang-jji-gae'], a:0, tts:'된장찌개', single:true},
+      {q:'떡볶이', qt:'How does it sound?', opts:['tteok-bo-kki','deok-bo-gi','tteo-bok-i','teok-bok-ki'], a:0, tts:'떡볶이', single:true},
+      {q:'한글', qt:'How does it sound?', opts:['han-geul','han-gul','ham-geul','hang-eul'], a:0, tts:'한글', en:'the Korean alphabet'},
+      {q:'화장실', qt:'How does it sound?', opts:['hwa-jang-shil','hwa-jan-sil','hoa-jang-sik','hwa-chang-sal'], a:0, tts:'화장실', single:true, en:'restroom'},
+      {q:'출구', qt:'How does it sound?', opts:['chul-gu','jul-gu','chu-ru-gu','chil-gu'], a:0, tts:'출구', en:'exit'},
+      {listen:true, tts:'안녕하세요', qt:'Which phrase did you hear?', opts:['안녕하세요','안녕히 가세요','감사합니다','괜찮아요'], a:0, single:true},
     ]},
   ]
 },
 ];
 
 /* =========================================================
-   STATE + RENDERING
+   STATE
    ========================================================= */
-let state = { stage: -1, card: 0, done: {} }; // stage -1 = home
+let state = { view: 'landing', stage: -1, card: 0 };
+let quizState = null;
 
-function pct() {
-  const doneCount = Object.keys(state.done).length;
-  return Math.round(doneCount / STAGES.length * 100);
+function doneCount() { return STAGES.filter(s => saved.done[s.id]).length; }
+function pct() { return Math.round(doneCount() / STAGES.length * 100); }
+function nextUnfinished() {
+  const i = STAGES.findIndex(s => !saved.done[s.id]);
+  return i < 0 ? 0 : i;
 }
 
-function renderTiles(id, list, romOverride, ttsMap) {
+function updateHeader() {
+  document.getElementById('progFill').style.width = pct() + '%';
+  const lbl = document.getElementById('stageLabel');
+  if (state.view === 'landing') lbl.textContent = 'Free course';
+  else if (state.view === 'guide') lbl.textContent = 'How it works';
+  else if (state.view === 'menu') lbl.textContent = doneCount() + ' / ' + STAGES.length + ' stages';
+  else lbl.textContent = STAGES[state.stage].label;
+}
+
+/* =========================================================
+   TILES / BUILDER
+   ========================================================= */
+function tileHow(t) {
+  if (t.x) return t.x;
+  if (CHO.includes(t.g)) return t.g + ' + ㅡ';
+  if (JUNG.includes(t.g)) return 'ㅇ + ' + t.g;
+  return '';
+}
+function renderTiles(id, list) {
   const el = document.getElementById(id);
   if (!el) return;
-  el.innerHTML = list.map((t,i)=>`
-    <div class="tile" data-i="${i}">
-      <span class="spk">🔊</span>
+  el.innerHTML = list.map(t=>`
+    <div class="tile" role="button" tabindex="0">
       <div class="glyph">${t.g}</div>
       <div class="rom">${t.r}</div>
       <div class="hint">${t.h}</div>
+      <div class="says">🔊 plays <b>${t.s}</b><span class="how">${tileHow(t)}</span></div>
     </div>`).join('');
   el.querySelectorAll('.tile').forEach((tile,i)=>{
-    tile.addEventListener('click', ()=>{
-      const g = list[i].g;
-      say(ttsMap ? ttsMap(g) : g);
-      tile.classList.add('played');
-    });
+    tile.addEventListener('click', ()=>{ say(list[i].s); tile.classList.add('played'); });
   });
 }
 
-/* ---------- Builder ---------- */
 let bC = null, bV = null;
 function mountBuilder() {
   bC = null; bV = null;
@@ -693,15 +897,15 @@ function mountBuilder() {
   const vs = ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
   const cEl = document.getElementById('buildC');
   const vEl = document.getElementById('buildV');
-  cEl.innerHTML = cs.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('');
-  vEl.innerHTML = vs.map(v=>`<button class="chip" data-v="${v}">${v}</button>`).join('');
-  cEl.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click', ()=>{
-    bC = ch.dataset.c;
+  cEl.innerHTML = cs.map(c=>`<button class="chip">${c}</button>`).join('');
+  vEl.innerHTML = vs.map(v=>`<button class="chip">${v}</button>`).join('');
+  cEl.querySelectorAll('.chip').forEach((ch,i)=>ch.addEventListener('click', ()=>{
+    bC = cs[i];
     cEl.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));
     ch.classList.add('sel'); updateBuild();
   }));
-  vEl.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click', ()=>{
-    bV = ch.dataset.v;
+  vEl.querySelectorAll('.chip').forEach((ch,i)=>ch.addEventListener('click', ()=>{
+    bV = vs[i];
     vEl.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));
     ch.classList.add('sel'); updateBuild();
   }));
@@ -712,61 +916,307 @@ function updateBuild() {
   if (bC && bV) {
     const s = compose(bC, bV);
     res.textContent = s;
-    const r = (ROM_CHO[bC]||'') + (ROM_JUNG[bV]||'');
-    rom.textContent = '"' + r + '" — tap the block to hear it';
+    rom.textContent = '"' + (ROM_CHO[bC]||'') + (ROM_JUNG[bV]||'') + '"';
     say(s);
   } else {
     res.textContent = bC || bV || '?';
     rom.textContent = 'pick letters below';
   }
 }
-function playBuild() {
-  if (bC && bV) say(compose(bC, bV));
+function playBuild() { if (bC && bV) say(compose(bC, bV)); }
+
+/* =========================================================
+   LANDING PAGE
+   ========================================================= */
+const MORPHS = [
+  {jamo:['ㅂ','ㅏ','ㅂ'], word:'밥', cap:'<b>bap</b> · rice'},
+  {jamo:['ㄴ','ㅏ','ㅁ','ㅜ'], word:'나무', cap:'<b>na-mu</b> · tree'},
+  {jamo:['ㄱ','ㅣ','ㅁ','ㅊ','ㅣ'], word:'김치', cap:'<b>gim-chi</b> · kimchi'},
+  {jamo:['ㅎ','ㅏ','ㄴ','ㄱ','ㅡ','ㄹ'], word:'한글', cap:'<b>han-geul</b> · the Korean alphabet'},
+];
+let morphTimer = null, morphIdx = 0;
+function startMorph() {
+  stopMorph();
+  const box = document.getElementById('morph');
+  if (!box) return;
+  const show = () => {
+    const m = MORPHS[morphIdx];
+    box.classList.remove('joined');
+    box.querySelector('.morph-jamo').innerHTML = m.jamo.map(j=>`<span>${j}</span>`).join('<span class="plus">+</span>');
+    box.querySelector('.morph-word').textContent = m.word;
+    document.getElementById('morphCap').innerHTML = '&nbsp;';
+    setTimeout(()=>{
+      if (!document.getElementById('morph')) return;
+      box.classList.add('joined');
+      document.getElementById('morphCap').innerHTML = m.cap + ' — tap to hear';
+    }, 1400);
+  };
+  show();
+  morphTimer = setInterval(()=>{ morphIdx = (morphIdx+1) % MORPHS.length; show(); }, 3600);
+}
+function stopMorph() { if (morphTimer) clearInterval(morphTimer); morphTimer = null; }
+function playMorph() { say(MORPHS[morphIdx].word); }
+
+function goLanding() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  state = { view:'landing', stage:-1, card:0 }; quizState = null;
+  updateHeader();
+  document.getElementById('bottomNav').style.display = 'none';
+  const returning = doneCount() > 0;
+  const streak = currentStreak();
+  document.getElementById('app').innerHTML = `
+    ${returning ? `
+    <div class="card welcome-back">
+      <h2>Welcome back 👋</h2>
+      <p>You've finished <b>${doneCount()} of ${STAGES.length}</b> stages${streak ? ` · <span class="streak">🔥 ${streak}-day streak</span>` : ''}.</p>
+      <button class="btn" onclick="openStage(${nextUnfinished()})">Continue: ${STAGES[nextUnfinished()].title} →</button>
+    </div>` : ''}
+
+    <div class="card land-hero">
+      <span class="eyebrow ember">Free · No sign-up</span>
+      <h1>Read Korean in <em>days</em>,<br>not years.</h1>
+      <p class="lede">Hangul looks like puzzles. It's actually a 24-letter alphabet, stacked into blocks. Here's how it looks:</p>
+      <div class="morph" id="morph" onclick="playMorph()" role="button" tabindex="0" aria-label="Tap to hear the word">
+        <div class="morph-jamo"></div>
+        <div class="morph-word"></div>
+      </div>
+      <div class="morph-cap" id="morphCap">&nbsp;</div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow gold">Try it · 1 minute</span>
+      <h2>Let's read your first Korean word together</h2>
+      <p><b>Step 1.</b> A Korean word is made of blocks. This one has two. Tap each block to hear it:</p>
+      <div class="try-key">
+        <button class="key build" onclick="say('나')"><div class="parts">ㄴ + ㅏ</div><div class="g">나</div><div class="r">n + a = na 🔊</div></button>
+        <button class="key build" onclick="say('무')"><div class="parts">ㅁ + ㅜ</div><div class="g">무</div><div class="r">m + u = mu 🔊</div></button>
+      </div>
+      <p><b>Step 2.</b> Now put the two blocks side by side. How do you think this word sounds?</p>
+      <div class="try-word">나무</div>
+      <div class="try-mean">(tree)</div>
+      <div class="quiz-opts" id="tryOpts">
+        <button class="opt" data-ok="0" data-say="마누">ma-nu</button>
+        <button class="opt" data-ok="1" data-say="나무">na-mu</button>
+        <button class="opt" data-ok="0" data-say="노미">no-mi</button>
+        <button class="opt" data-ok="0" data-say="나모">na-mo</button>
+      </div>
+      <div class="try-hint" id="tryHint"></div>
+      <div class="try-reveal" id="tryReveal"></div>
+      <button class="btn ember" id="toGuide" style="display:none;" onclick="goGuide()">See how the course works →</button>
+      <button class="text-link" id="skipGuide" onclick="goGuide()">Skip for now →</button>
+    </div>
+
+    <footer>Read Hangul · free Korean alphabet course</footer>`;
+
+  let misses = 0;
+  const finish = (helped) => {
+    document.querySelectorAll('#tryOpts .opt').forEach(b=>{ b.disabled = true; if (b.dataset.ok==='1') b.classList.add('correct'); });
+    document.getElementById('tryHint').textContent = '';
+    const r = document.getElementById('tryReveal');
+    r.innerHTML = helped
+      ? `That's it — 나무 is "na-mu" (tree). Everyone mixes up a block or two at first; that's exactly what the ${STAGES.length - 1} short stages are for.`
+      : `✓ You just read Korean! 나무 = "na-mu" (tree).<br>That's the whole trick — and ${STAGES.length - 1} short stages will make it easy.`;
+    r.classList.add('show');
+    document.getElementById('toGuide').style.display = 'block';
+    document.getElementById('skipGuide').style.display = 'none';
+    markStudied();
+  };
+  document.querySelectorAll('#tryOpts .opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if (btn.disabled) return;
+      say(btn.dataset.say);
+      if (btn.dataset.ok === '1') { finish(misses > 0); return; }
+      misses++;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      if (misses >= 2) {
+        setTimeout(()=>{ say('나무'); finish(true); }, 1100);
+      } else {
+        document.getElementById('tryHint').innerHTML = `Close! That one sounds like <b>${btn.dataset.say}</b> ("${btn.textContent}"). Tap 나 and 무 above to hear them again, then try once more.`;
+      }
+    });
+  });
+  startMorph();
+  window.scrollTo(0,0);
 }
 
-/* ---------- Quiz ---------- */
-let quizState = null;
+/* =========================================================
+   GUIDE PAGE — how the course works
+   ========================================================= */
+function goGuide() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  stopMorph();
+  state = { view:'guide', stage:-1, card:0 }; quizState = null;
+  updateHeader();
+  document.getElementById('bottomNav').style.display = 'none';
+  const returning = doneCount() > 0;
+  document.getElementById('app').innerHTML = `
+    <div class="card">
+      <span class="eyebrow">How it works</span>
+      <h2>How this course works</h2>
+      <div class="how-list">
+        <div class="how-item"><div class="how-ico">🔊</div><div><div class="t">Everything talks</div><div class="d">Tap any Korean letter or word to hear a native-style voice say it. Works best with sound on.</div></div></div>
+        <div class="how-item"><div class="how-ico">💬</div><div><div class="t">Small grey text = the meaning</div><div class="d">Words come with a tiny English meaning, like 나무 <i>(tree)</i>. A slash means one word has several meanings — 상 <i>(table / prize)</i> — just like English "bat" or "bank". Context tells Koreans which one. Here, focus on the <b>sound</b>; meanings are a bonus.</div></div></div>
+        <div class="how-item"><div class="how-ico">🧩</div><div><div class="t">Tiny stages, in order</div><div class="d">${STAGES.length} stages, 3–10 minutes each. Each one adds a single new idea on top of the last.</div></div></div>
+        <div class="how-item"><div class="how-ico">✅</div><div><div class="t">A quick quiz locks it in</div><div class="d">Each stage ends with a few questions. Get 60% to complete it — retake as often as you like.</div></div></div>
+        <div class="how-item"><div class="how-ico">💾</div><div><div class="t">Your progress stays here</div><div class="d">Saved on this device, no account needed. Come back tomorrow and pick up where you stopped.</div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Where you'll be at the end</h2>
+      <p>You'll be able to look at a Korean menu, sign, or K-drama title and <b>sound it out</b> — even words you've never seen. (Understanding meaning comes next; reading always comes first.)</p>
+      <div class="stage-list">
+        ${STAGES.map((s,i)=>`
+          <div class="stage-item static ${saved.done[s.id]?'done':''}">
+            <div class="num">${saved.done[s.id]?'✓':i}</div>
+            <div class="info"><div class="t">${s.title}</div><div class="d">${s.desc}</div></div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tips that actually work</h2>
+      <p>🗣️ <b>Saying it out loud helps.</b> Even a whisper counts — silent reading takes much longer to stick.</p>
+      <p>⏱️ <b>10 minutes a day</b> beats 2 hours once. One stage, then a break, is plenty.</p>
+      <p>🔁 <b>Missed a quiz?</b> That's normal, and it's how review works. Coming back to it tomorrow helps a lot.</p>
+      <p>📱 <b>Add it to your home screen</b> if you like, so it opens like an app (Share → Add to Home Screen).</p>
+      <button class="btn ember" onclick="openStage(${returning ? nextUnfinished() : 0})">${returning ? 'Continue learning →' : 'Let\'s start →'}</button>
+      <button class="btn ghost" onclick="goMenu()">See all stages</button>
+    </div>
+
+    <footer>Read Hangul · free Korean alphabet course</footer>`;
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   STAGE MENU
+   ========================================================= */
+function goMenu() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  stopMorph();
+  state = { view:'menu', stage:-1, card:0 }; quizState = null;
+  updateHeader();
+  document.getElementById('bottomNav').style.display = 'none';
+  const streak = currentStreak();
+  document.getElementById('app').innerHTML = `
+    <div class="card">
+      <span class="eyebrow">한글 · Hangul</span>
+      <h1>Your stages ${streak ? `<span class="streak">🔥 ${streak}</span>` : ''}</h1>
+      <p class="lede">Going in order works best the first time. You can revisit any stage whenever you like.</p>
+      <div class="stage-list">
+        ${STAGES.map((s,i)=>`
+          <div class="stage-item ${saved.done[s.id]?'done':''}" onclick="openStage(${i})" role="button" tabindex="0">
+            <div class="num">${saved.done[s.id]?'✓':i}</div>
+            <div class="info"><div class="t">${s.title}</div><div class="d">${s.desc}</div></div>
+            <div class="check">›</div>
+          </div>`).join('')}
+      </div>
+      <button class="btn ghost" onclick="goGuide()">How this course works</button>
+    </div>`;
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   LESSONS
+   ========================================================= */
+function openStage(i) {
+  stopMorph();
+  state = { view:'lesson', stage:i, card:0 };
+  saved.lastStage = i; persist();
+  markStudied();
+  updateHeader();
+  drawCard();
+}
+function drawCard() {
+  const stage = STAGES[state.stage];
+  const card = stage.cards[state.card];
+  document.getElementById('bottomNav').style.display = '';
+  document.getElementById('prevBtn').style.visibility = state.card > 0 ? 'visible' : 'hidden';
+  if (card.quiz) {
+    renderQuiz(card.quiz);
+  } else {
+    quizState = null;
+    document.getElementById('app').innerHTML = card.html();
+    if (card.mount) card.mount();
+    const nxt = stage.cards[state.card+1];
+    document.getElementById('nextBtn').textContent = nxt && nxt.quiz ? 'Quick check →' : (nxt ? 'Next →' : 'Finish stage →');
+  }
+  window.scrollTo(0,0);
+}
+function nextCard() {
+  if (quizState) { nextQuizQ(); return; }
+  const stage = STAGES[state.stage];
+  if (state.card < stage.cards.length - 1) {
+    state.card++;
+    drawCard();
+  } else {
+    saved.done[stage.id] = true; persist();
+    showStageResult(true, null, null);
+  }
+}
+
+function prevCard() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (state.card === 0) return;
+  quizState = null;
+  state.card--;
+  drawCard();
+}
+
+/* =========================================================
+   QUIZ
+   ========================================================= */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function meaningOf(q) {
+  if (q.en) return q.en;
+  if (q.listen) return '';
+  const w = MENU_WORDS.concat(PHRASES).find(m => m.kr === q.q);
+  return w ? w.en : '';
+}
 function renderQuiz(questions) {
   quizState = { qs: shuffle([...questions]), i: 0, score: 0, answered: false };
   drawQuizQ();
 }
-function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function drawQuizQ() {
-  const app = document.getElementById('app');
   const q = quizState.qs[quizState.i];
   const optOrder = shuffle(q.opts.map((o,i)=>({o,i})));
-  app.innerHTML = `
+  document.getElementById('app').innerHTML = `
     <div class="card">
       <span class="eyebrow ember">Quiz · ${quizState.i+1} / ${quizState.qs.length}</span>
       <div class="quiz-q">
-        <div class="q-glyph" onclick="say('${q.tts||q.q}')">${q.q}</div>
+        ${q.listen
+          ? `<button class="listen-btn" onclick="say('${q.tts}', 0.75)" aria-label="Play the sound again">🔊</button><div class="q-mean">tap to hear it again</div>`
+          : `<div class="q-glyph" onclick="say('${q.tts}')">${q.q}</div>`}
+        ${meaningOf(q) ? `<div class="q-mean">(${meaningOf(q)})</div>` : ''}
         <div class="q-text">${q.qt}</div>
       </div>
-      <div class="quiz-opts ${q.single?'single':''}" id="quizOpts">
+      <div class="quiz-opts ${q.single?'single':''} ${q.listen?'kr-opts':''}" id="quizOpts">
         ${optOrder.map(x=>`<button class="opt" data-orig="${x.i}">${x.o}</button>`).join('')}
       </div>
       <div class="quiz-fb" id="quizFb"></div>
       <div class="quiz-score">Score: ${quizState.score} / ${quizState.i}</div>
     </div>`;
   document.getElementById('nextBtn').textContent = 'Skip →';
+  if (q.listen) say(q.tts, 0.75);
   document.querySelectorAll('#quizOpts .opt').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       if (quizState.answered) return;
       quizState.answered = true;
-      const orig = parseInt(btn.dataset.orig);
       const fb = document.getElementById('quizFb');
-      say(q.tts || q.q);
-      if (orig === q.a) {
+      const picked = parseInt(btn.dataset.orig);
+      if (picked === q.a) {
+        say(q.tts);
         btn.classList.add('correct');
         quizState.score++;
         fb.textContent = '✓ Correct!';
         fb.className = 'quiz-fb good';
       } else {
+        // Only speak what the learner actually tapped (Korean options), never the right answer as if it were theirs
+        if (q.listen) say(q.opts[picked], 0.75);
         btn.classList.add('wrong');
-        document.querySelectorAll('#quizOpts .opt').forEach(b=>{
-          if (parseInt(b.dataset.orig) === q.a) b.classList.add('correct');
-        });
-        fb.textContent = '✗ The answer is highlighted — listen again 🔊';
+        document.querySelectorAll('#quizOpts .opt').forEach(b=>{ if (parseInt(b.dataset.orig) === q.a) b.classList.add('correct'); });
+        fb.innerHTML = `Not quite — the green one is right.<br><button class="hear-btn" onclick="say('${q.tts}', 0.75)">🔊 Hear the right answer</button>`;
         fb.className = 'quiz-fb bad';
       }
       document.getElementById('nextBtn').textContent = 'Next →';
@@ -777,120 +1227,46 @@ function nextQuizQ() {
   quizState.i++;
   quizState.answered = false;
   if (quizState.i >= quizState.qs.length) {
-    finishStageQuiz();
+    const total = quizState.qs.length, s = quizState.score;
+    const pass = s >= Math.ceil(total * 0.6);
+    if (pass) { saved.done[STAGES[state.stage].id] = true; persist(); }
+    showStageResult(pass, s, total);
   } else {
     drawQuizQ();
     window.scrollTo(0,0);
   }
 }
-function finishStageQuiz() {
-  const app = document.getElementById('app');
-  const total = quizState.qs.length;
-  const s = quizState.score;
-  const pass = s >= Math.ceil(total * 0.6);
-  if (pass) state.done[STAGES[state.stage].id] = true;
+function showStageResult(pass, s, total) {
+  quizState = null;
   updateHeader();
-  app.innerHTML = `
+  document.getElementById('bottomNav').style.display = 'none';
+  const isLast = state.stage === STAGES.length - 1;
+  const allDone = doneCount() === STAGES.length;
+  const scoreLine = s === null ? 'Stage complete!' : `${s} / ${total} — ${pass ? 'Stage complete!' : 'Almost there'}`;
+  let msg;
+  if (!pass) msg = 'No stress — retake the quiz or revisit the lesson. Repetition is the whole game.';
+  else if (isLast && allDone) msg = 'That\'s the whole course. You can officially read Hangul. 축하해요! (chu-ka-hae-yo — congratulations!)';
+  else msg = 'Nice work! You can keep going, or come back tomorrow and keep your streak alive.';
+  document.getElementById('app').innerHTML = `
     <div class="card badge-done">
       <div class="big">${pass ? '🎉' : '💪'}</div>
-      <div class="t" style="color:${pass?'var(--green)':'var(--ember)'}">${s} / ${total} ${pass ? '— Stage complete!' : '— Almost there'}</div>
-      <p style="margin-top:10px; color:var(--ink-soft);">${pass
-        ? (state.stage === STAGES.length-1
-            ? "That's the whole course. You can officially read Hangul. 축하해요! (chuk-ha-hae-yo — congratulations!)"
-            : 'Ready for the next stage — or replay this one anytime.')
-        : 'No stress — retake the quiz or revisit the lesson. Repetition is the whole game.'}</p>
-      ${pass && state.stage === STAGES.length-1 ? `<div class="hero-glyph" style="font-size:64px;" onclick="say('축하해요')">축하해요</div>` : ''}
-      <button class="btn" onclick="${pass ? (state.stage < STAGES.length-1 ? `openStage(${state.stage+1})` : 'goHome()') : `retakeQuiz()`}">
-        ${pass ? (state.stage < STAGES.length-1 ? 'Next stage →' : 'Back to menu') : 'Retake quiz'}
-      </button>
-      <button class="btn ghost" onclick="goHome()">Stage menu</button>
+      <div class="t" style="color:${pass?'var(--green)':'var(--ember)'}">${scoreLine}</div>
+      <p style="margin-top:10px; color:var(--ink-soft);">${msg}</p>
+      ${pass && isLast && allDone ? `<div class="hero-glyph" style="font-size:64px;" onclick="say('축하해요')">축하해요</div>` : ''}
+      ${pass
+        ? (isLast ? '' : `<button class="btn" onclick="openStage(${state.stage+1})">Next: ${STAGES[state.stage+1].title} →</button>`)
+        : `<button class="btn" onclick="retakeQuiz()">Try the quiz again</button><button class="btn ghost" onclick="openStage(${state.stage})">Review the lesson</button>`}
+      <button class="btn ghost" onclick="goMenu()">All stages</button>
     </div>`;
-  document.getElementById('bottomNav').style.display = 'none';
-  quizState = null;
+  window.scrollTo(0,0);
 }
 function retakeQuiz() {
-  const cards = STAGES[state.stage].cards;
-  const qc = cards.find(c=>c.quiz);
+  const qc = STAGES[state.stage].cards.find(c=>c.quiz);
   document.getElementById('bottomNav').style.display = '';
   renderQuiz(qc.quiz);
 }
 
-/* ---------- Navigation ---------- */
-function updateHeader() {
-  document.getElementById('progFill').style.width = pct() + '%';
-  const lbl = document.getElementById('stageLabel');
-  lbl.textContent = state.stage < 0 ? (pct()>0? pct()+'% done' : 'Start') : STAGES[state.stage].label;
-}
-function goHome() {
-  speechSynthesis && speechSynthesis.cancel();
-  state.stage = -1; quizState = null;
-  updateHeader();
-  document.getElementById('bottomNav').style.display = 'none';
-  const app = document.getElementById('app');
-  app.innerHTML = `
-    <div class="card">
-      <span class="eyebrow">한글 · Hangul</span>
-      <h1>Read Korean,<br>one block at a time.</h1>
-      <p class="lede">8 short stages. Tap everything. Sound on. 🔊</p>
-      <div class="stage-list">
-        ${STAGES.map((s,i)=>`
-          <div class="stage-item ${state.done[s.id]?'done':''}" onclick="openStage(${i})">
-            <div class="num">${i===0?'✦':i}</div>
-            <div class="info">
-              <div class="t">${s.title}</div>
-              <div class="d">${s.desc}</div>
-            </div>
-            <div class="check">${state.done[s.id]?'✅':'›'}</div>
-          </div>`).join('')}
-      </div>
-      <p style="margin-top:16px; font-size:13px; color:var(--ink-soft);">💡 Tip: 10 minutes a day beats 2 hours once. Progress resets if you close this page, but your brain keeps it — just tap back to where you were.</p>
-    </div>`;
-  window.scrollTo(0,0);
-}
-function openStage(i) {
-  state.stage = i; state.card = 0;
-  updateHeader();
-  drawCard();
-}
-function drawCard() {
-  const stage = STAGES[state.stage];
-  const card = stage.cards[state.card];
-  const app = document.getElementById('app');
-  document.getElementById('bottomNav').style.display = '';
-  if (card.quiz) {
-    renderQuiz(card.quiz);
-  } else {
-    app.innerHTML = card.html();
-    if (card.mount) card.mount();
-    const isLast = state.card === stage.cards.length - 1;
-    document.getElementById('nextBtn').textContent = stage.cards[state.card+1] && stage.cards[state.card+1].quiz ? 'Take the quiz →' : (isLast ? 'Finish stage →' : 'Next →');
-  }
-  window.scrollTo(0,0);
-}
-function nextCard() {
-  if (quizState) { 
-    if (!quizState.answered && document.getElementById('nextBtn').textContent === 'Skip →') {
-      quizState.answered = true; // treat skip as wrong
-    }
-    nextQuizQ(); 
-    return; 
-  }
-  const stage = STAGES[state.stage];
-  if (state.card < stage.cards.length - 1) {
-    state.card++;
-    drawCard();
-  } else {
-    state.done[stage.id] = true;
-    updateHeader();
-    goHome();
-  }
-}
-
-goHome();
+goLanding();
 </script>
-  <script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
